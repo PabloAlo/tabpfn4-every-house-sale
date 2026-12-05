@@ -33,6 +33,12 @@ lgbm_raw_n3000000,LightGBM,raw,3000000.0,,same_home,"A, previous sale in this co
 lgbm_raw_n3000000,LightGBM,raw,3000000.0,,same_home,"A, previous sale not in it",31293,0.16007765587773037
 lgbm_raw_n3000000,LightGBM,raw,3000000.0,,area,London,10227,0.17528109969994501
 lgbm_raw_n3000000,LightGBM,raw,3000000.0,,area,rest of England & Wales,89773,0.16918649149726941
+lgbm_raw_nall,LightGBM,raw,29421310.0,,group,A,44691,0.1491361229461578
+lgbm_raw_nall,LightGBM,raw,29421310.0,,group,B,32995,0.1679887845598175
+lgbm_raw_nall,LightGBM,raw,29421310.0,,group,C,22314,0.1753698976730557
+lgbm_raw_nall,LightGBM,raw,29421310.0,,same_home,"A, previous sale in this context",44691,0.1491361229461578
+lgbm_raw_nall,LightGBM,raw,29421310.0,,area,London,10227,0.16055061687780364
+lgbm_raw_nall,LightGBM,raw,29421310.0,,area,rest of England & Wales,89773,0.1600358870949559
 lgbm_repeat_n100000,LightGBM,repeat,100000.0,,group,A,44691,0.08499406522970984
 lgbm_repeat_n100000,LightGBM,repeat,100000.0,,group,B,32995,0.12342442062934049
 lgbm_repeat_n100000,LightGBM,repeat,100000.0,,group,C,22314,0.20369412555466235
@@ -67,6 +73,12 @@ lgbm_repeat_n3000000,LightGBM,repeat,3000000.0,,same_home,"A, previous sale in t
 lgbm_repeat_n3000000,LightGBM,repeat,3000000.0,,same_home,"A, previous sale not in it",31293,0.07653923286456281
 lgbm_repeat_n3000000,LightGBM,repeat,3000000.0,,area,London,10227,0.11115297297124191
 lgbm_repeat_n3000000,LightGBM,repeat,3000000.0,,area,rest of England & Wales,89773,0.10313870168618879
+lgbm_repeat_nall,LightGBM,repeat,29421310.0,,group,A,44691,0.07554252367045812
+lgbm_repeat_nall,LightGBM,repeat,29421310.0,,group,B,32995,0.11114796946370419
+lgbm_repeat_nall,LightGBM,repeat,29421310.0,,group,C,22314,0.17121305398412937
+lgbm_repeat_nall,LightGBM,repeat,29421310.0,,same_home,"A, previous sale in this context",44691,0.07554252367045812
+lgbm_repeat_nall,LightGBM,repeat,29421310.0,,area,London,10227,0.10807966838934521
+lgbm_repeat_nall,LightGBM,repeat,29421310.0,,area,rest of England & Wales,89773,0.10058311388732243
 tabpfn-v3.5_raw_n1000000_s0_e1,TabPFN v3.5,raw,1000000.0,1,group,A,44691,0.14683340114400242
 tabpfn-v3.5_raw_n1000000_s0_e1,TabPFN v3.5,raw,1000000.0,1,group,B,32995,0.1642410809830916
 tabpfn-v3.5_raw_n1000000_s0_e1,TabPFN v3.5,raw,1000000.0,1,group,C,22314,0.17095567289228297
