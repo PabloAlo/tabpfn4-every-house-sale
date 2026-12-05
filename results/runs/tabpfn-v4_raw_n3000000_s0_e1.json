@@ -1,0 +1,92 @@
+{
+  "name": "tabpfn-v4_raw_n3000000_s0_e1",
+  "model": "TabPFN v4",
+  "version": "v4",
+  "features": "raw",
+  "feature_columns": [
+    "easting",
+    "northing",
+    "date",
+    "ptype",
+    "new_build",
+    "leasehold",
+    "paon_num",
+    "saon_num",
+    "has_saon",
+    "hpi_lag2"
+  ],
+  "n_context": 3000000,
+  "n_test": 100000,
+  "seed": 0,
+  "n_estimators": 1,
+  "started_at": "2026-12-05T20:24:05+00:00",
+  "finished_at": "2026-12-05T20:25:06+00:00",
+  "seconds_client": {
+    "load": 0.81,
+    "fit": 6.14,
+    "predict": 54.77
+  },
+  "seconds_server": {
+    "fit": {
+      "elapsed_s": 1.779,
+      "queue_wait_s": 0.627,
+      "train_set_transform_s": 1.152,
+      "fit_s": 0.0
+    },
+    "predict": {
+      "test_set_transform_queue_wait_s": 0.087,
+      "test_set_transform_s": 0.048,
+      "predict_queue_wait_s": 0.0,
+      "predict_s": 49.654
+    }
+  },
+  "server_meta": {
+    "test_set_num_rows": 100000,
+    "test_set_num_cols": 10,
+    "n_estimators": 1,
+    "billing_model_version": "v4",
+    "execution_mode": "standard",
+    "cache_outcome": "not_requested",
+    "task": "regression",
+    "package_version": "10.3.0",
+    "tabpfn_config": {
+      "n_estimators": 1,
+      "categorical_features_indices": [
+        3
+      ],
+      "random_state": 0,
+      "inference_config": {
+        "TRANSFORM_DATES": false,
+        "TRANSFORM_TEXT": false
+      },
+      "inference_precision": "auto",
+      "ignore_pretraining_limits": false,
+      "fit_mode": "fit_preprocessors",
+      "model_path": "/app/tabpfn_models/tabpfn-v4-20261116.safetensors"
+    }
+  },
+  "credits": {
+    "estimate": 592973,
+    "used_before": 2259835,
+    "used_after": 2852808,
+    "used": 592973
+  },
+  "client": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "logical_cpus": 32,
+    "ram_gb": 30.9,
+    "os": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "git_commit": "dcf5826",
+  "metrics": {
+    "n": 100000,
+    "mdape": 0.13812334694380363,
+    "ppe10": 0.38047,
+    "ppe20": 0.65131,
+    "rmse_log": 0.27038841955780574,
+    "mae_log": 0.19259384001673294,
+    "coverage80": 0.80606,
+    "width80_log": 0.5706338908910507
+  }
+}

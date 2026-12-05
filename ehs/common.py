@@ -16,11 +16,19 @@ import pyarrow.dataset as ds
 from .config import CATEGORICAL, FEATURE_SETS, OUT_DIR, PREDS, RUNS, TARGET
 
 
+def as_float32(t):
+    """Numeric columns as float32 already in Arrow: half the memory of pandas' float64."""
+    import pyarrow as pa
+    fields = [pa.field(f.name, pa.float32()) if (pa.types.is_floating(f.type) or pa.types.is_integer(f.type))
+              else f for f in t.schema]
+    return t.cast(pa.schema(fields))
+
+
 def load_pool(n: int, columns: list[str]) -> pd.DataFrame:
     """The context of size n: the first n rows of the fixed random permutation of the pool."""
     d = ds.dataset(OUT_DIR / "pool.parquet")
     t = d.to_table(columns=columns, filter=ds.field("rank") < n)
-    return t.to_pandas()
+    return as_float32(t).to_pandas()
 
 
 def load_test(columns: list[str] | None = None) -> pd.DataFrame:
@@ -65,7 +73,7 @@ def client_hardware() -> dict:
     except (OSError, StopIteration):
         cpu = platform.processor()
     ram = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30
-    return {"machine": platform.node(), "cpu": cpu, "logical_cpus": os.cpu_count(),
+    return {"cpu": cpu, "logical_cpus": os.cpu_count(),
             "ram_gb": round(ram, 1), "os": platform.platform(), "python": platform.python_version()}
 
 

@@ -1,0 +1,53 @@
+{
+  "name": "lgbm_raw_nall",
+  "model": "LightGBM",
+  "features": "raw",
+  "feature_columns": [
+    "easting",
+    "northing",
+    "date",
+    "ptype",
+    "new_build",
+    "leasehold",
+    "paon_num",
+    "saon_num",
+    "has_saon",
+    "hpi_lag2"
+  ],
+  "n_context": 29421310,
+  "n_test": 100000,
+  "params": {
+    "objective": "regression",
+    "learning_rate": 0.1,
+    "num_leaves": 255,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.9,
+    "n_estimators": 8000,
+    "n_jobs": 16,
+    "verbose": -1,
+    "random_state": 0
+  },
+  "best_iteration": 7997,
+  "started_at": "2026-12-05T21:52:51+00:00",
+  "seconds_client": {
+    "load": 1.21,
+    "fit": 896.36,
+    "predict": 1.2
+  },
+  "client": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "logical_cpus": 32,
+    "ram_gb": 30.9,
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "git_commit": "dcf5826",
+  "metrics": {
+    "n": 100000,
+    "mdape": 0.16011954909568374,
+    "ppe10": 0.32987,
+    "ppe20": 0.59442,
+    "rmse_log": 0.2939009637269035,
+    "mae_log": 0.2152386983589735
+  }
+}

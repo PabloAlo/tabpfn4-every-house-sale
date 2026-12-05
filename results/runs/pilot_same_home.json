@@ -1,0 +1,73 @@
+{
+  "name": "pilot_same_home",
+  "arm": "same_home",
+  "features": "raw",
+  "n_context": 50000,
+  "n_test": 10000,
+  "started_at": "2026-12-05T20:21:18+00:00",
+  "finished_at": "2026-12-05T20:21:24+00:00",
+  "seconds_client": {
+    "fit": 1.25,
+    "predict": 4.37
+  },
+  "seconds_server": {
+    "fit": {
+      "elapsed_s": 0.442,
+      "queue_wait_s": 0.295,
+      "train_set_transform_s": 0.147,
+      "fit_s": 0.0
+    },
+    "predict": {
+      "test_set_transform_queue_wait_s": 0.208,
+      "test_set_transform_s": 0.051,
+      "predict_queue_wait_s": 0.0,
+      "predict_s": 1.874
+    }
+  },
+  "server_meta": {
+    "test_set_num_rows": 10000,
+    "test_set_num_cols": 10,
+    "n_estimators": 4,
+    "billing_model_version": "v4",
+    "execution_mode": "standard",
+    "cache_outcome": "not_requested",
+    "task": "regression",
+    "package_version": "10.3.0",
+    "tabpfn_config": {
+      "categorical_features_indices": [
+        3
+      ],
+      "random_state": 0,
+      "inference_config": {
+        "TRANSFORM_DATES": false,
+        "TRANSFORM_TEXT": false
+      },
+      "inference_precision": "auto",
+      "ignore_pretraining_limits": false,
+      "fit_mode": "fit_preprocessors",
+      "model_path": "/app/tabpfn_models/tabpfn-v4-20261116.safetensors"
+    }
+  },
+  "credits": {
+    "estimate": 13195,
+    "used": 13195
+  },
+  "client": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "logical_cpus": 32,
+    "ram_gb": 30.9,
+    "os": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "git_commit": "dcf5826",
+  "metrics": {
+    "n": 10000,
+    "mdape": 0.12861119152363223,
+    "ppe10": 0.4021,
+    "ppe20": 0.694,
+    "rmse_log": 0.2511642309526936,
+    "mae_log": 0.17841831140359887,
+    "coverage80": 0.8866,
+    "width80_log": 0.6804245254166368
+  }
+}

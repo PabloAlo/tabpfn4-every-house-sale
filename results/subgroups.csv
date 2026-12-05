@@ -1,0 +1,186 @@
+name,family,features,n_context,n_estimators,split,group,n,mdape
+lgbm_raw_n100000,LightGBM,raw,100000.0,,group,A,44691,0.18162658596325268
+lgbm_raw_n100000,LightGBM,raw,100000.0,,group,B,32995,0.19820720852301119
+lgbm_raw_n100000,LightGBM,raw,100000.0,,group,C,22314,0.2020671139273017
+lgbm_raw_n100000,LightGBM,raw,100000.0,,same_home,"A, previous sale in this context",478,0.18033213989801455
+lgbm_raw_n100000,LightGBM,raw,100000.0,,same_home,"A, previous sale not in it",44213,0.18164069191891202
+lgbm_raw_n100000,LightGBM,raw,100000.0,,area,London,10227,0.20552702454005697
+lgbm_raw_n100000,LightGBM,raw,100000.0,,area,rest of England & Wales,89773,0.18990673563918353
+lgbm_raw_n1000000,LightGBM,raw,1000000.0,,group,A,44691,0.16606067918503123
+lgbm_raw_n1000000,LightGBM,raw,1000000.0,,group,B,32995,0.18289295258264116
+lgbm_raw_n1000000,LightGBM,raw,1000000.0,,group,C,22314,0.18635392012977609
+lgbm_raw_n1000000,LightGBM,raw,1000000.0,,same_home,"A, previous sale in this context",4533,0.16664796832354486
+lgbm_raw_n1000000,LightGBM,raw,1000000.0,,same_home,"A, previous sale not in it",40158,0.16600508284927284
+lgbm_raw_n1000000,LightGBM,raw,1000000.0,,area,London,10227,0.1843938792131422
+lgbm_raw_n1000000,LightGBM,raw,1000000.0,,area,rest of England & Wales,89773,0.17451059562574175
+lgbm_raw_n10000000,LightGBM,raw,10000000.0,,group,A,44691,0.1526447309054914
+lgbm_raw_n10000000,LightGBM,raw,10000000.0,,group,B,32995,0.1704284712260753
+lgbm_raw_n10000000,LightGBM,raw,10000000.0,,group,C,22314,0.17393673751336552
+lgbm_raw_n10000000,LightGBM,raw,10000000.0,,same_home,"A, previous sale in this context",44691,0.1526447309054914
+lgbm_raw_n10000000,LightGBM,raw,10000000.0,,area,London,10227,0.1663131553957408
+lgbm_raw_n10000000,LightGBM,raw,10000000.0,,area,rest of England & Wales,89773,0.1621085231572431
+lgbm_raw_n300000,LightGBM,raw,300000.0,,group,A,44691,0.17406155927349412
+lgbm_raw_n300000,LightGBM,raw,300000.0,,group,B,32995,0.18786599749797686
+lgbm_raw_n300000,LightGBM,raw,300000.0,,group,C,22314,0.19439961324511223
+lgbm_raw_n300000,LightGBM,raw,300000.0,,same_home,"A, previous sale in this context",1360,0.17637145379753627
+lgbm_raw_n300000,LightGBM,raw,300000.0,,same_home,"A, previous sale not in it",43331,0.17391436899489007
+lgbm_raw_n300000,LightGBM,raw,300000.0,,area,London,10227,0.19529993023874478
+lgbm_raw_n300000,LightGBM,raw,300000.0,,area,rest of England & Wales,89773,0.18145152878634344
+lgbm_raw_n3000000,LightGBM,raw,3000000.0,,group,A,44691,0.16013864831599076
+lgbm_raw_n3000000,LightGBM,raw,3000000.0,,group,B,32995,0.17684129303860666
+lgbm_raw_n3000000,LightGBM,raw,3000000.0,,group,C,22314,0.1816766625984103
+lgbm_raw_n3000000,LightGBM,raw,3000000.0,,same_home,"A, previous sale in this context",13398,0.16033474738956904
+lgbm_raw_n3000000,LightGBM,raw,3000000.0,,same_home,"A, previous sale not in it",31293,0.16007765587773037
+lgbm_raw_n3000000,LightGBM,raw,3000000.0,,area,London,10227,0.17528109969994501
+lgbm_raw_n3000000,LightGBM,raw,3000000.0,,area,rest of England & Wales,89773,0.16918649149726941
+lgbm_repeat_n100000,LightGBM,repeat,100000.0,,group,A,44691,0.08499406522970984
+lgbm_repeat_n100000,LightGBM,repeat,100000.0,,group,B,32995,0.12342442062934049
+lgbm_repeat_n100000,LightGBM,repeat,100000.0,,group,C,22314,0.20369412555466235
+lgbm_repeat_n100000,LightGBM,repeat,100000.0,,same_home,"A, previous sale in this context",478,0.09068149318256233
+lgbm_repeat_n100000,LightGBM,repeat,100000.0,,same_home,"A, previous sale not in it",44213,0.08492241495030192
+lgbm_repeat_n100000,LightGBM,repeat,100000.0,,area,London,10227,0.12270784619701025
+lgbm_repeat_n100000,LightGBM,repeat,100000.0,,area,rest of England & Wales,89773,0.11317829143403771
+lgbm_repeat_n1000000,LightGBM,repeat,1000000.0,,group,A,44691,0.07882632653371535
+lgbm_repeat_n1000000,LightGBM,repeat,1000000.0,,group,B,32995,0.11762339196871362
+lgbm_repeat_n1000000,LightGBM,repeat,1000000.0,,group,C,22314,0.1869800907205339
+lgbm_repeat_n1000000,LightGBM,repeat,1000000.0,,same_home,"A, previous sale in this context",4533,0.07946055230425011
+lgbm_repeat_n1000000,LightGBM,repeat,1000000.0,,same_home,"A, previous sale not in it",40158,0.07873784942324383
+lgbm_repeat_n1000000,LightGBM,repeat,1000000.0,,area,London,10227,0.11710793845000972
+lgbm_repeat_n1000000,LightGBM,repeat,1000000.0,,area,rest of England & Wales,89773,0.10565585454296118
+lgbm_repeat_n10000000,LightGBM,repeat,10000000.0,,group,A,44691,0.07491868665662282
+lgbm_repeat_n10000000,LightGBM,repeat,10000000.0,,group,B,32995,0.11205043702595781
+lgbm_repeat_n10000000,LightGBM,repeat,10000000.0,,group,C,22314,0.17260331843364066
+lgbm_repeat_n10000000,LightGBM,repeat,10000000.0,,same_home,"A, previous sale in this context",44691,0.07491868665662282
+lgbm_repeat_n10000000,LightGBM,repeat,10000000.0,,area,London,10227,0.10878816024121121
+lgbm_repeat_n10000000,LightGBM,repeat,10000000.0,,area,rest of England & Wales,89773,0.10032292516496465
+lgbm_repeat_n300000,LightGBM,repeat,300000.0,,group,A,44691,0.08059792217366703
+lgbm_repeat_n300000,LightGBM,repeat,300000.0,,group,B,32995,0.12171037052386247
+lgbm_repeat_n300000,LightGBM,repeat,300000.0,,group,C,22314,0.19289524863698082
+lgbm_repeat_n300000,LightGBM,repeat,300000.0,,same_home,"A, previous sale in this context",1360,0.07810884343360153
+lgbm_repeat_n300000,LightGBM,repeat,300000.0,,same_home,"A, previous sale not in it",43331,0.08064945733774338
+lgbm_repeat_n300000,LightGBM,repeat,300000.0,,area,London,10227,0.12196004474930265
+lgbm_repeat_n300000,LightGBM,repeat,300000.0,,area,rest of England & Wales,89773,0.10895749471715811
+lgbm_repeat_n3000000,LightGBM,repeat,3000000.0,,group,A,44691,0.07642799510005818
+lgbm_repeat_n3000000,LightGBM,repeat,3000000.0,,group,B,32995,0.11404554116508382
+lgbm_repeat_n3000000,LightGBM,repeat,3000000.0,,group,C,22314,0.1799212327588816
+lgbm_repeat_n3000000,LightGBM,repeat,3000000.0,,same_home,"A, previous sale in this context",13398,0.07613742391371883
+lgbm_repeat_n3000000,LightGBM,repeat,3000000.0,,same_home,"A, previous sale not in it",31293,0.07653923286456281
+lgbm_repeat_n3000000,LightGBM,repeat,3000000.0,,area,London,10227,0.11115297297124191
+lgbm_repeat_n3000000,LightGBM,repeat,3000000.0,,area,rest of England & Wales,89773,0.10313870168618879
+tabpfn-v3.5_raw_n1000000_s0_e1,TabPFN v3.5,raw,1000000.0,1,group,A,44691,0.14683340114400242
+tabpfn-v3.5_raw_n1000000_s0_e1,TabPFN v3.5,raw,1000000.0,1,group,B,32995,0.1642410809830916
+tabpfn-v3.5_raw_n1000000_s0_e1,TabPFN v3.5,raw,1000000.0,1,group,C,22314,0.17095567289228297
+tabpfn-v3.5_raw_n1000000_s0_e1,TabPFN v3.5,raw,1000000.0,1,same_home,"A, previous sale in this context",4533,0.14652618956086927
+tabpfn-v3.5_raw_n1000000_s0_e1,TabPFN v3.5,raw,1000000.0,1,same_home,"A, previous sale not in it",40158,0.14687990652425714
+tabpfn-v3.5_raw_n1000000_s0_e1,TabPFN v3.5,raw,1000000.0,1,area,London,10227,0.16460639888051778
+tabpfn-v3.5_raw_n1000000_s0_e1,TabPFN v3.5,raw,1000000.0,1,area,rest of England & Wales,89773,0.15630727469476
+tabpfn-v3.5_raw_n100000_s0_e1,TabPFN v3.5,raw,100000.0,1,group,A,44691,0.1584425420255851
+tabpfn-v3.5_raw_n100000_s0_e1,TabPFN v3.5,raw,100000.0,1,group,B,32995,0.1806851184285742
+tabpfn-v3.5_raw_n100000_s0_e1,TabPFN v3.5,raw,100000.0,1,group,C,22314,0.18940500254625392
+tabpfn-v3.5_raw_n100000_s0_e1,TabPFN v3.5,raw,100000.0,1,same_home,"A, previous sale in this context",478,0.16100061949039982
+tabpfn-v3.5_raw_n100000_s0_e1,TabPFN v3.5,raw,100000.0,1,same_home,"A, previous sale not in it",44213,0.15843978681094337
+tabpfn-v3.5_raw_n100000_s0_e1,TabPFN v3.5,raw,100000.0,1,area,London,10227,0.17885847818527598
+tabpfn-v3.5_raw_n100000_s0_e1,TabPFN v3.5,raw,100000.0,1,area,rest of England & Wales,89773,0.17036971390054803
+tabpfn-v3.5_raw_n300000_s0_e1,TabPFN v3.5,raw,300000.0,1,group,A,44691,0.1530251450781187
+tabpfn-v3.5_raw_n300000_s0_e1,TabPFN v3.5,raw,300000.0,1,group,B,32995,0.172579049307738
+tabpfn-v3.5_raw_n300000_s0_e1,TabPFN v3.5,raw,300000.0,1,group,C,22314,0.17949215973065985
+tabpfn-v3.5_raw_n300000_s0_e1,TabPFN v3.5,raw,300000.0,1,same_home,"A, previous sale in this context",1360,0.1545799061278495
+tabpfn-v3.5_raw_n300000_s0_e1,TabPFN v3.5,raw,300000.0,1,same_home,"A, previous sale not in it",43331,0.1529929486513869
+tabpfn-v3.5_raw_n300000_s0_e1,TabPFN v3.5,raw,300000.0,1,area,London,10227,0.17244054660363378
+tabpfn-v3.5_raw_n300000_s0_e1,TabPFN v3.5,raw,300000.0,1,area,rest of England & Wales,89773,0.16356719569680006
+tabpfn-v3.5_repeat_n1000000_s0_e1,TabPFN v3.5,repeat,1000000.0,1,group,A,44691,0.07297091360494154
+tabpfn-v3.5_repeat_n1000000_s0_e1,TabPFN v3.5,repeat,1000000.0,1,group,B,32995,0.10995155868572078
+tabpfn-v3.5_repeat_n1000000_s0_e1,TabPFN v3.5,repeat,1000000.0,1,group,C,22314,0.16746963930712788
+tabpfn-v3.5_repeat_n1000000_s0_e1,TabPFN v3.5,repeat,1000000.0,1,same_home,"A, previous sale in this context",4533,0.075758201742719
+tabpfn-v3.5_repeat_n1000000_s0_e1,TabPFN v3.5,repeat,1000000.0,1,same_home,"A, previous sale not in it",40158,0.0726958375174176
+tabpfn-v3.5_repeat_n1000000_s0_e1,TabPFN v3.5,repeat,1000000.0,1,area,London,10227,0.10577136323942207
+tabpfn-v3.5_repeat_n1000000_s0_e1,TabPFN v3.5,repeat,1000000.0,1,area,rest of England & Wales,89773,0.0978984852291841
+tabpfn-v3.5_repeat_n100000_s0_e1,TabPFN v3.5,repeat,100000.0,1,group,A,44691,0.07597603030334125
+tabpfn-v3.5_repeat_n100000_s0_e1,TabPFN v3.5,repeat,100000.0,1,group,B,32995,0.11512382311866337
+tabpfn-v3.5_repeat_n100000_s0_e1,TabPFN v3.5,repeat,100000.0,1,group,C,22314,0.18831943060683276
+tabpfn-v3.5_repeat_n100000_s0_e1,TabPFN v3.5,repeat,100000.0,1,same_home,"A, previous sale in this context",478,0.07967708871513457
+tabpfn-v3.5_repeat_n100000_s0_e1,TabPFN v3.5,repeat,100000.0,1,same_home,"A, previous sale not in it",44213,0.07589324945650443
+tabpfn-v3.5_repeat_n100000_s0_e1,TabPFN v3.5,repeat,100000.0,1,area,London,10227,0.11333572695472709
+tabpfn-v3.5_repeat_n100000_s0_e1,TabPFN v3.5,repeat,100000.0,1,area,rest of England & Wales,89773,0.10323543155364377
+tabpfn-v3.5_repeat_n300000_s0_e1,TabPFN v3.5,repeat,300000.0,1,group,A,44691,0.07385717811698173
+tabpfn-v3.5_repeat_n300000_s0_e1,TabPFN v3.5,repeat,300000.0,1,group,B,32995,0.1120394013794865
+tabpfn-v3.5_repeat_n300000_s0_e1,TabPFN v3.5,repeat,300000.0,1,group,C,22314,0.17804289172798726
+tabpfn-v3.5_repeat_n300000_s0_e1,TabPFN v3.5,repeat,300000.0,1,same_home,"A, previous sale in this context",1360,0.07392545531236322
+tabpfn-v3.5_repeat_n300000_s0_e1,TabPFN v3.5,repeat,300000.0,1,same_home,"A, previous sale not in it",43331,0.07383384279989562
+tabpfn-v3.5_repeat_n300000_s0_e1,TabPFN v3.5,repeat,300000.0,1,area,London,10227,0.10943616003491893
+tabpfn-v3.5_repeat_n300000_s0_e1,TabPFN v3.5,repeat,300000.0,1,area,rest of England & Wales,89773,0.10012963288512698
+tabpfn-v4_raw_n10000000_s0_e1,TabPFN v4,raw,10000000.0,1,group,A,44691,0.11729889259817447
+tabpfn-v4_raw_n10000000_s0_e1,TabPFN v4,raw,10000000.0,1,group,B,32995,0.14029054997577342
+tabpfn-v4_raw_n10000000_s0_e1,TabPFN v4,raw,10000000.0,1,group,C,22314,0.15234078745952045
+tabpfn-v4_raw_n10000000_s0_e1,TabPFN v4,raw,10000000.0,1,same_home,"A, previous sale in this context",44691,0.11729889259817447
+tabpfn-v4_raw_n10000000_s0_e1,TabPFN v4,raw,10000000.0,1,area,London,10227,0.13580268638563442
+tabpfn-v4_raw_n10000000_s0_e1,TabPFN v4,raw,10000000.0,1,area,rest of England & Wales,89773,0.1310111242812766
+tabpfn-v4_raw_n1000000_s0_e1,TabPFN v4,raw,1000000.0,1,group,A,44691,0.13393602897490745
+tabpfn-v4_raw_n1000000_s0_e1,TabPFN v4,raw,1000000.0,1,group,B,32995,0.15531572848412614
+tabpfn-v4_raw_n1000000_s0_e1,TabPFN v4,raw,1000000.0,1,group,C,22314,0.1648575173078237
+tabpfn-v4_raw_n1000000_s0_e1,TabPFN v4,raw,1000000.0,1,same_home,"A, previous sale in this context",4533,0.1281287592578305
+tabpfn-v4_raw_n1000000_s0_e1,TabPFN v4,raw,1000000.0,1,same_home,"A, previous sale not in it",40158,0.13442564595653284
+tabpfn-v4_raw_n1000000_s0_e1,TabPFN v4,raw,1000000.0,1,area,London,10227,0.15257393744868716
+tabpfn-v4_raw_n1000000_s0_e1,TabPFN v4,raw,1000000.0,1,area,rest of England & Wales,89773,0.14586040173567158
+tabpfn-v4_raw_n100000_s0_e1,TabPFN v4,raw,100000.0,1,group,A,44691,0.15124787544708104
+tabpfn-v4_raw_n100000_s0_e1,TabPFN v4,raw,100000.0,1,group,B,32995,0.17290929703297225
+tabpfn-v4_raw_n100000_s0_e1,TabPFN v4,raw,100000.0,1,group,C,22314,0.18128930482587943
+tabpfn-v4_raw_n100000_s0_e1,TabPFN v4,raw,100000.0,1,same_home,"A, previous sale in this context",478,0.1389341503974723
+tabpfn-v4_raw_n100000_s0_e1,TabPFN v4,raw,100000.0,1,same_home,"A, previous sale not in it",44213,0.15148787552970144
+tabpfn-v4_raw_n100000_s0_e1,TabPFN v4,raw,100000.0,1,area,London,10227,0.16946359862088858
+tabpfn-v4_raw_n100000_s0_e1,TabPFN v4,raw,100000.0,1,area,rest of England & Wales,89773,0.1637517194764212
+tabpfn-v4_raw_n3000000_s0_e1,TabPFN v4,raw,3000000.0,1,group,A,44691,0.12461307282176279
+tabpfn-v4_raw_n3000000_s0_e1,TabPFN v4,raw,3000000.0,1,group,B,32995,0.14670443669155303
+tabpfn-v4_raw_n3000000_s0_e1,TabPFN v4,raw,3000000.0,1,group,C,22314,0.15747759966976815
+tabpfn-v4_raw_n3000000_s0_e1,TabPFN v4,raw,3000000.0,1,same_home,"A, previous sale in this context",13398,0.12078443789060483
+tabpfn-v4_raw_n3000000_s0_e1,TabPFN v4,raw,3000000.0,1,same_home,"A, previous sale not in it",31293,0.12615560736955894
+tabpfn-v4_raw_n3000000_s0_e1,TabPFN v4,raw,3000000.0,1,area,London,10227,0.14180857758699256
+tabpfn-v4_raw_n3000000_s0_e1,TabPFN v4,raw,3000000.0,1,area,rest of England & Wales,89773,0.13779089368864442
+tabpfn-v4_raw_n300000_s0_e1,TabPFN v4,raw,300000.0,1,group,A,44691,0.14336840243382287
+tabpfn-v4_raw_n300000_s0_e1,TabPFN v4,raw,300000.0,1,group,B,32995,0.1667202165443391
+tabpfn-v4_raw_n300000_s0_e1,TabPFN v4,raw,300000.0,1,group,C,22314,0.1746584339745932
+tabpfn-v4_raw_n300000_s0_e1,TabPFN v4,raw,300000.0,1,same_home,"A, previous sale in this context",1360,0.1304054513451507
+tabpfn-v4_raw_n300000_s0_e1,TabPFN v4,raw,300000.0,1,same_home,"A, previous sale not in it",43331,0.1438678732239402
+tabpfn-v4_raw_n300000_s0_e1,TabPFN v4,raw,300000.0,1,area,London,10227,0.16262396676097465
+tabpfn-v4_raw_n300000_s0_e1,TabPFN v4,raw,300000.0,1,area,rest of England & Wales,89773,0.15645364585726396
+tabpfn-v4_repeat_n10000000_s0_e1,TabPFN v4,repeat,10000000.0,1,group,A,44691,0.06630856612795351
+tabpfn-v4_repeat_n10000000_s0_e1,TabPFN v4,repeat,10000000.0,1,group,B,32995,0.09963251341604891
+tabpfn-v4_repeat_n10000000_s0_e1,TabPFN v4,repeat,10000000.0,1,group,C,22314,0.14663930203644254
+tabpfn-v4_repeat_n10000000_s0_e1,TabPFN v4,repeat,10000000.0,1,same_home,"A, previous sale in this context",44691,0.06630856612795351
+tabpfn-v4_repeat_n10000000_s0_e1,TabPFN v4,repeat,10000000.0,1,area,London,10227,0.09294933974825413
+tabpfn-v4_repeat_n10000000_s0_e1,TabPFN v4,repeat,10000000.0,1,area,rest of England & Wales,89773,0.08931429129779928
+tabpfn-v4_repeat_n1000000_s0_e1,TabPFN v4,repeat,1000000.0,1,group,A,44691,0.07072384915478994
+tabpfn-v4_repeat_n1000000_s0_e1,TabPFN v4,repeat,1000000.0,1,group,B,32995,0.10572284812620174
+tabpfn-v4_repeat_n1000000_s0_e1,TabPFN v4,repeat,1000000.0,1,group,C,22314,0.15665675655981617
+tabpfn-v4_repeat_n1000000_s0_e1,TabPFN v4,repeat,1000000.0,1,same_home,"A, previous sale in this context",4533,0.07262766343263077
+tabpfn-v4_repeat_n1000000_s0_e1,TabPFN v4,repeat,1000000.0,1,same_home,"A, previous sale not in it",40158,0.07044992900509484
+tabpfn-v4_repeat_n1000000_s0_e1,TabPFN v4,repeat,1000000.0,1,area,London,10227,0.09936105868271543
+tabpfn-v4_repeat_n1000000_s0_e1,TabPFN v4,repeat,1000000.0,1,area,rest of England & Wales,89773,0.09416476358561333
+tabpfn-v4_repeat_n100000_s0,TabPFN v4,repeat,100000.0,server default,group,A,44691,0.07355028324997334
+tabpfn-v4_repeat_n100000_s0,TabPFN v4,repeat,100000.0,server default,group,B,32995,0.11201326844059395
+tabpfn-v4_repeat_n100000_s0,TabPFN v4,repeat,100000.0,server default,group,C,22314,0.17313153798572634
+tabpfn-v4_repeat_n100000_s0,TabPFN v4,repeat,100000.0,server default,same_home,"A, previous sale in this context",478,0.07830570011142757
+tabpfn-v4_repeat_n100000_s0,TabPFN v4,repeat,100000.0,server default,same_home,"A, previous sale not in it",44213,0.07349205904275875
+tabpfn-v4_repeat_n100000_s0,TabPFN v4,repeat,100000.0,server default,area,London,10227,0.10754626981159895
+tabpfn-v4_repeat_n100000_s0,TabPFN v4,repeat,100000.0,server default,area,rest of England & Wales,89773,0.09975486498400718
+tabpfn-v4_repeat_n100000_s0_e1,TabPFN v4,repeat,100000.0,1,group,A,44691,0.07408611845892171
+tabpfn-v4_repeat_n100000_s0_e1,TabPFN v4,repeat,100000.0,1,group,B,32995,0.11315142346726174
+tabpfn-v4_repeat_n100000_s0_e1,TabPFN v4,repeat,100000.0,1,group,C,22314,0.17397306003571217
+tabpfn-v4_repeat_n100000_s0_e1,TabPFN v4,repeat,100000.0,1,same_home,"A, previous sale in this context",478,0.07660696721713521
+tabpfn-v4_repeat_n100000_s0_e1,TabPFN v4,repeat,100000.0,1,same_home,"A, previous sale not in it",44213,0.07407017421970709
+tabpfn-v4_repeat_n100000_s0_e1,TabPFN v4,repeat,100000.0,1,area,London,10227,0.10916850817579796
+tabpfn-v4_repeat_n100000_s0_e1,TabPFN v4,repeat,100000.0,1,area,rest of England & Wales,89773,0.1008010291997823
+tabpfn-v4_repeat_n3000000_s0_e1,TabPFN v4,repeat,3000000.0,1,group,A,44691,0.06859895587181279
+tabpfn-v4_repeat_n3000000_s0_e1,TabPFN v4,repeat,3000000.0,1,group,B,32995,0.10214346946467594
+tabpfn-v4_repeat_n3000000_s0_e1,TabPFN v4,repeat,3000000.0,1,group,C,22314,0.15184394143820695
+tabpfn-v4_repeat_n3000000_s0_e1,TabPFN v4,repeat,3000000.0,1,same_home,"A, previous sale in this context",13398,0.06958318089633748
+tabpfn-v4_repeat_n3000000_s0_e1,TabPFN v4,repeat,3000000.0,1,same_home,"A, previous sale not in it",31293,0.06825174486530904
+tabpfn-v4_repeat_n3000000_s0_e1,TabPFN v4,repeat,3000000.0,1,area,London,10227,0.09556258740829589
+tabpfn-v4_repeat_n3000000_s0_e1,TabPFN v4,repeat,3000000.0,1,area,rest of England & Wales,89773,0.09136362736399083
+tabpfn-v4_repeat_n300000_s0_e1,TabPFN v4,repeat,300000.0,1,group,A,44691,0.07271008372588557
+tabpfn-v4_repeat_n300000_s0_e1,TabPFN v4,repeat,300000.0,1,group,B,32995,0.10972191102775138
+tabpfn-v4_repeat_n300000_s0_e1,TabPFN v4,repeat,300000.0,1,group,C,22314,0.16605383447351083
+tabpfn-v4_repeat_n300000_s0_e1,TabPFN v4,repeat,300000.0,1,same_home,"A, previous sale in this context",1360,0.07285917461830971
+tabpfn-v4_repeat_n300000_s0_e1,TabPFN v4,repeat,300000.0,1,same_home,"A, previous sale not in it",43331,0.07269022048782217
+tabpfn-v4_repeat_n300000_s0_e1,TabPFN v4,repeat,300000.0,1,area,London,10227,0.10499909785544198
+tabpfn-v4_repeat_n300000_s0_e1,TabPFN v4,repeat,300000.0,1,area,rest of England & Wales,89773,0.09769495933139415

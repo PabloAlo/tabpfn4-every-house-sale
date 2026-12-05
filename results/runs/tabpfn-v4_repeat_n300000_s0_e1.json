@@ -1,0 +1,95 @@
+{
+  "name": "tabpfn-v4_repeat_n300000_s0_e1",
+  "model": "TabPFN v4",
+  "version": "v4",
+  "features": "repeat",
+  "feature_columns": [
+    "easting",
+    "northing",
+    "date",
+    "ptype",
+    "new_build",
+    "leasehold",
+    "paon_num",
+    "saon_num",
+    "has_saon",
+    "hpi_lag2",
+    "prev_log_price",
+    "prev_years",
+    "prev_log_price_adj"
+  ],
+  "n_context": 300000,
+  "n_test": 100000,
+  "seed": 0,
+  "n_estimators": 1,
+  "started_at": "2026-12-05T20:33:28+00:00",
+  "finished_at": "2026-12-05T20:33:37+00:00",
+  "seconds_client": {
+    "load": 0.08,
+    "fit": 1.37,
+    "predict": 8.16
+  },
+  "seconds_server": {
+    "fit": {
+      "elapsed_s": 0.554,
+      "queue_wait_s": 0.248,
+      "train_set_transform_s": 0.307,
+      "fit_s": 0.0
+    },
+    "predict": {
+      "test_set_transform_queue_wait_s": 0.09,
+      "test_set_transform_s": 0.049,
+      "predict_queue_wait_s": 0.0,
+      "predict_s": 6.503
+    }
+  },
+  "server_meta": {
+    "test_set_num_rows": 100000,
+    "test_set_num_cols": 13,
+    "n_estimators": 1,
+    "billing_model_version": "v4",
+    "execution_mode": "standard",
+    "cache_outcome": "not_requested",
+    "task": "regression",
+    "package_version": "10.3.0",
+    "tabpfn_config": {
+      "n_estimators": 1,
+      "categorical_features_indices": [
+        3
+      ],
+      "random_state": 0,
+      "inference_config": {
+        "TRANSFORM_DATES": false,
+        "TRANSFORM_TEXT": false
+      },
+      "inference_precision": "auto",
+      "ignore_pretraining_limits": false,
+      "fit_mode": "fit_preprocessors",
+      "model_path": "/app/tabpfn_models/tabpfn-v4-20261116.safetensors"
+    }
+  },
+  "credits": {
+    "estimate": 80799,
+    "used_before": 4427418,
+    "used_after": 4640217,
+    "used": 212799
+  },
+  "client": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "logical_cpus": 32,
+    "ram_gb": 30.9,
+    "os": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "git_commit": "dcf5826",
+  "metrics": {
+    "n": 100000,
+    "mdape": 0.09841834293213225,
+    "ppe10": 0.50617,
+    "ppe20": 0.76364,
+    "rmse_log": 0.2265450963251583,
+    "mae_log": 0.15003424744790064,
+    "coverage80": 0.79185,
+    "width80_log": 0.3955127050503151
+  }
+}

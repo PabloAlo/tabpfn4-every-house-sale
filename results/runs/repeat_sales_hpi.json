@@ -1,0 +1,15 @@
+{
+  "name": "repeat_sales_hpi",
+  "model": "previous price x UK HPI change",
+  "n_test": 77686,
+  "started_at": "2026-12-05T20:33:46+00:00",
+  "git_commit": "dcf5826",
+  "metrics": {
+    "n": 77686,
+    "mdape": 0.10177117394205572,
+    "ppe10": 0.4929974512782226,
+    "ppe20": 0.7470715444224184,
+    "rmse_log": 0.23661861494036968,
+    "mae_log": 0.1548144864132089
+  }
+}
