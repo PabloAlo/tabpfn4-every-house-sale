@@ -162,7 +162,7 @@ def main() -> None:
     readme = ROOT / "README.md"
     text = readme.read_text()
     for k, v in blocks.items():
-        text = re.sub(rf"(<!-- {k}:start -->\n).*?(\n<!-- {k}:end -->)", lambda m: m.group(1) + v + m.group(2),
+        text = re.sub(rf"(<!-- {k}:start -->\n).*?(<!-- {k}:end -->)", lambda m: m.group(1) + v + "\n" + m.group(2),
                       text, flags=re.S)
     readme.write_text(text)
     for k, v in blocks.items():

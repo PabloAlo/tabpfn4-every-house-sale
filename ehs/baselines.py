@@ -43,6 +43,7 @@ def load_all_numpy(columns: list[str]) -> tuple[np.ndarray, np.ndarray]:
 def run_lgbm(features: str, n: str) -> dict:
     import lightgbm as lgb
     feats = FEATURE_SETS[features]
+    started = now()
     timer = Timer()
     with timer("load"):
         test = load_test()
@@ -86,7 +87,7 @@ def run_lgbm(features: str, n: str) -> dict:
     record = {"name": name, "model": "LightGBM", "features": features, "feature_columns": feats,
               "n_context": n_rows, "n_test": int(len(Xt)), "params": PARAMS,
               "best_iteration": int(best),
-              "started_at": now(), "seconds_client": timer.t, "client": client_hardware(),
+              "started_at": started, "finished_at": now(), "seconds_client": timer.t, "client": client_hardware(),
               "git_commit": git_commit(), "metrics": metrics(yt, pred)}
     save_run(record, preds)
     return record
@@ -99,7 +100,7 @@ def run_repeat_sales() -> dict:
     pred = test["prev_log_price_adj"].to_numpy()
     preds = pd.DataFrame({"tid": test["tid"][has], "pred_median": pred[has]})
     record = {"name": "repeat_sales_hpi", "model": "previous price x UK HPI change",
-              "n_test": int(has.sum()), "started_at": now(), "git_commit": git_commit(),
+              "n_test": int(has.sum()), "finished_at": now(), "git_commit": git_commit(),
               "metrics": metrics(test[TARGET].to_numpy()[has], pred[has])}
     save_run(record, preds)
     return record
