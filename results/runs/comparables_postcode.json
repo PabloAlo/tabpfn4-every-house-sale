@@ -1,0 +1,16 @@
+{
+  "name": "comparables_postcode",
+  "model": "median of 2024-25 same-postcode same-type sales, index-moved",
+  "n_test": 100000,
+  "share_from_postcode": 0.63325,
+  "finished_at": "2026-12-06T00:03:34+00:00",
+  "git_commit": "e78ab50",
+  "metrics": {
+    "n": 100000,
+    "mdape": 0.15599371411533342,
+    "ppe10": 0.35345,
+    "ppe20": 0.59446,
+    "rmse_log": 0.3223010681511924,
+    "mae_log": 0.225254324802929
+  }
+}

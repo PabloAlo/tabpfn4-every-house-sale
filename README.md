@@ -16,9 +16,9 @@ to the 10 million most recent sales (July 2014 to December 2025)? And for which 
 
 *Median absolute percentage error on the same 100,000 sales of January-June 2026, by number of earlier sales in the
 context (log scale). (a) The register's own columns; (b) the same plus the home's previous sale as columns. Filled
-circles: TabPFN-4; open squares: TabPFN-3.5 (stops at this account's 1.1M-row limit); crosses: LightGBM on the same
-contexts, and the open cross on all 29.4M earlier sales. The short bars at 100k and 300k span three random contexts.
-One estimator per TabPFN run.*
+circles: TabPFN-4; open squares: TabPFN-3.5 (stops at this account's 1.1M-row limit); crosses: LightGBM; triangles:
+XGBoost; diamonds: Random Forest, all three on the same contexts; open markers at 29.4M: the same model on all earlier
+sales. The short bars at 100k and 300k span three random contexts. One estimator per TabPFN run.*
 
 ## What the extra rows bought
 
@@ -39,11 +39,12 @@ One estimator per TabPFN run.*
 - TabPFN-4 is faster and better than TabPFN-3.5 at the same size. At 1M rows, 14.6% against
   15.7% error, and 14 s against 222 s to predict the 100,000 homes. With a 10M-row context,
   TabPFN-4 took 7.2 minutes to predict them.
-- TabPFN-4 beats LightGBM on the same columns at every size: at 10M rows, 13.1% against 16.3%
-  with the register's columns and 9.0% against 10.1% with the history columns. LightGBM on all
-  29.4M earlier sales does no better (16.0% and 10.1%). On the homes sold before, TabPFN-4 with 10M
-  rows (7.9%) also beats the valuer's rule of thumb, the previous price moved by the local index
-  (10.2%).
+- TabPFN-4 beats LightGBM, XGBoost and Random Forest on the same columns at every size. At 10M
+  rows: 13.1% against 16.3%, 16.3% and 17.8% with the register's columns, and 9.0% against 10.1%,
+  10.1% and 10.8% with the history columns. LightGBM on all 29.4M earlier sales (16.0% and 10.1%)
+  stays behind TabPFN-4 with 1M rows (14.6% and 9.5%). On the homes sold before, TabPFN-4 with 10M rows (7.9%) also beats the
+  valuer's rule of thumb, the previous price moved by the local index (10.2%), and on all homes a
+  valuation from recent same-postcode sales gets 15.6%.
 - Credits stop growing at 1M rows. A 10M-row run cost the same 592,973 credits as a 1M-row run
   (one estimator), so the extra nine million rows only add time.
 
@@ -59,7 +60,7 @@ One estimator per TabPFN run.*
 | Raw columns (10) | easting, northing, date, property type (categorical), new build, leasehold, house number, flat number, has a flat number, the local authority's UK House Price Index two months before the sale |
 | History columns (+3) | log price of the home's previous sale, years since it, and that price moved by the local index for its type (a self-join on postcode, house number, flat and street) |
 | Metrics | MdAPE (median absolute % error, primary), share within 10% and 20%, RMSE of log price, 80% interval coverage |
-| Models | TabPFN-4 (`v4`) and TabPFN-3.5 (`v3.5`) through the Prior Labs API (`tabpfn-client` 0.11.4), one estimator per run (four as a check); LightGBM 4.7 locally |
+| Models | TabPFN-4 (`v4`) and TabPFN-3.5 (`v3.5`) through the Prior Labs API (`tabpfn-client` 0.11.4), one estimator per run (four as a check); LightGBM 4.7, XGBoost 3.4 and scikit-learn 1.9 Random Forest locally |
 | Hardware | client: AMD Ryzen 9 9950X3D (16 cores), 31 GB RAM, a home internet connection; TabPFN runs on Prior Labs' servers, so times are the client's wall-clock plus the server's own timings |
 
 The pilot and the analysis plan were committed before the first model ran
@@ -78,13 +79,19 @@ MdAPE / share within 10%, on the same 100,000 test sales:
 | TabPFN-4 | raw columns | 16.4% / 32.5% | 15.7% / 33.8% | 14.6% / 36.1% | 13.8% / 38.0% | 13.1% / 40.1% |  |
 | TabPFN-3.5 | raw columns | 17.1% / 31.3% | 16.4% / 32.5% | 15.7% / 33.7% | n/a | n/a |  |
 | LightGBM | raw columns | 19.2% / 27.8% | 18.3% / 29.4% | 17.5% / 30.3% | 17.0% / 31.3% | 16.3% / 32.6% | 16.0% / 33.0% |
+| XGBoost | raw columns | 18.7% / 28.5% | 18.0% / 29.6% | 17.4% / 30.6% | 16.8% / 31.7% | 16.3% / 32.5% |  |
+| Random Forest | raw columns | 19.6% / 27.3% | 18.8% / 28.3% | 18.0% / 29.5% | 17.8% / 29.9% | 17.8% / 30.1% |  |
 | TabPFN-4 | previous sale as columns | 10.2% / 49.4% | 9.8% / 50.6% | 9.5% / 52.0% | 9.2% / 53.2% | 9.0% / 54.1% |  |
 | TabPFN-3.5 | previous sale as columns | 10.4% / 48.4% | 10.1% / 49.6% | 9.9% / 50.5% | n/a | n/a |  |
 | LightGBM | previous sale as columns | 11.4% / 45.0% | 11.0% / 46.5% | 10.7% / 47.5% | 10.4% / 48.6% | 10.1% / 49.6% | 10.1% / 49.5% |
+| XGBoost | previous sale as columns | 11.5% / 44.9% | 11.0% / 46.5% | 10.7% / 47.6% | 10.4% / 48.4% | 10.1% / 49.5% |  |
+| Random Forest | previous sale as columns | 11.3% / 45.7% | 11.1% / 46.2% | 10.9% / 46.7% | 10.9% / 46.9% | 10.8% / 47.0% |  |
 <!-- curve:end -->
 
-TabPFN-3.5 stops at 1M rows (this account's limit for v3.5 is 1.1M). LightGBM gets the same
-columns and contexts, early stopping on 2% of its own training rows, no tuning.
+TabPFN-3.5 stops at 1M rows (this account's limit for v3.5 is 1.1M). LightGBM and XGBoost get the
+same columns and contexts, leaf-wise trees of up to 255 leaves and early stopping on 2% of their own
+training rows; Random Forest grows 100 trees on up to 500,000 rows each, leaves of at least 20 sales.
+No tuning for any of them.
 
 Spread between random contexts of the same size (TabPFN-4):
 
@@ -121,6 +128,15 @@ since 1995 (diamonds). (a) Register columns only; (b) with the previous sale as 
 *(a) Median absolute error of TabPFN-4 with 10M rows of context and the history columns, per hexagon of the 2026
 test homes (at least 20 homes each). (b) Median gain in absolute error, in percentage points of the price, from a
 100k-row to a 10M-row context: blue where 10M rows did better, red where 100k did.*
+
+![Case study](figures/case_study.png)
+
+*One 2026 sale, picked by a fixed rule (`pick_case()` in `ehs/report.py`): among semi-detached homes whose previous
+sale enters the context only at 10M rows, the one whose gain from 100k to 10M rows is closest to the median gain.
+(a) The 3 km square around it: postcodes with sales in the 10M context (dots sized by the number of sales) and in
+the 100k context (red rings). (b) TabPFN-4's predicted median and 80% interval at each context size, with the
+register's columns (circles) and with the previous sale as columns (squares), against the price paid and the
+previous sale moved by the local index. No address or absolute position is shown.*
 
 With the history in columns, homes sold before already have a strong anchor, and the extra rows
 mostly refine the local market. Homes with no earlier sale have only their neighbours. For them,
@@ -190,7 +206,7 @@ context (10.2%) already beat 10M rows without them (13.1%).
 ![Time and credits](figures/runtime_credits.png)
 
 *(a) Wall-clock seconds on the client to fit and predict the 100,000 test homes, register columns: TabPFN through
-the API, LightGBM on the local CPU (16 threads). (b) Credits per TabPFN run, one estimator, as quoted by the API.*
+the API; LightGBM, XGBoost and Random Forest on the local CPU (16 threads). (b) Credits per TabPFN run, one estimator, as quoted by the API.*
 
 Credits are the price the API quotes for each run (`estimate_cost`). The account's usage counter
 matched it for every run that ran alone; for five runs it also counted other jobs running at the
@@ -220,9 +236,17 @@ On the 77,686 test homes that were sold before:
 
 | Method | MdAPE | within 10% |
 |---|---|---|
+| previous price as it was | 28.8% | 17.9% |
 | previous price × local price index change | 10.2% | 49.3% |
 | TabPFN-4, history columns, 10M rows | 7.9% | 59.3% |
 | LightGBM, history columns, 10M rows | 8.9% | 54.8% |
+
+On all 100,000 test homes, a valuation with no model: the median of the 2024-25 sales of the same type at the same postcode, moved by the local index (the local authority's median where the postcode had none; postcode level for 63% of the homes):
+
+| Method | MdAPE | within 10% |
+|---|---|---|
+| comparables, same postcode and type | 15.6% | 35.3% |
+| TabPFN-4, history columns, 10M rows | 9.0% | 54.1% |
 <!-- repeat_sales:end -->
 
 LightGBM with all 29.4M earlier sales (1995 onwards) is in the last column of the first table.
@@ -238,9 +262,14 @@ LightGBM with all 29.4M earlier sales (1995 onwards) is in the last column of th
   (next point).
 - LightGBM was run twice. The first run stopped at its 2,000-round cap from 3M rows up, so it was
   repeated with an 8,000-round cap (early stopping on its 2% validation rows). The 10M-row and
-  all-rows runs again used 7,915 to 8,000 rounds. The two runs differ by less than 0.1 points of
-  error; the tables use the second, and the first run's records are kept in
-  `results/superseded_lgbm_2000_rounds/`.
+  all-rows runs again used 7,915 to 8,000 rounds, and XGBoost at 10M rows also reached its cap
+  (7,995 and 8,000 rounds). With the history columns the two LightGBM runs differ by less than 0.1
+  points; the first run did not reach the large contexts with the register's columns. The tables use
+  the second run; the first run's records are kept in `results/superseded_lgbm_2000_rounds/`.
+- XGBoost and Random Forest on all 29.4M rows did not fit in the 8 GB memory cap set for the
+  client machine (`results/not_run_all_rows.md`). Random Forest had already levelled off (10.9% at
+  3M rows, 10.8% at 10M); LightGBM gained 0.25 points from 10M to all rows with the register's
+  columns and nothing with the history columns.
 - Look-ahead. The price index column is the value published two months before each sale. The test period ends in June 2026 because later sales are still being
   registered; the homes that register fast may differ from those that do not.
 - Location is a postcode centroid, which many homes share. Floor area and condition are not
@@ -257,14 +286,14 @@ LightGBM with all 29.4M earlier sales (1995 onwards) is in the last column of th
 uv sync                                   # Python 3.11+
 export TABPFN_TOKEN=...                   # https://platform.priorlabs.ai/account/api-keys
 ./run_all.sh --dry-run                    # downloads, builds the tables, prints the credit budget
-./run_all.sh                              # everything: about 5M credits and an hour
+./run_all.sh                              # everything: about 5M credits and two hours
 ```
 
 `run_all.sh` downloads the three public files (about 5.6 GB), builds the tables with DuckDB
 (`ehs/build.py`, about 3 minutes, DuckDB capped at 6 GB of memory), runs the pilot, the TabPFN runs, the baselines
 and the report. Every TabPFN and LightGBM run writes `results/runs/<name>.json` (sizes, timings,
 credits, metrics, hardware) and `results/preds/<name>.parquet`, so `python -m ehs.report` redraws every figure
-without spending a credit. A run whose JSON exists is skipped.
+without spending a credit. A TabPFN run whose JSON exists is skipped, so no credits are spent twice.
 
 ## Files
 
@@ -273,7 +302,8 @@ without spending a credit. A run whose JSON exists is skipped.
 | `ehs/download.py`, `ehs/build.py` | the public files, and the DuckDB build of `history`, `pool` and `test` |
 | `ehs/pilot.py` | the pre-registered pilot |
 | `ehs/tabpfn_run.py`, `ehs/plan.py` | one TabPFN run; the planned runs with their credit budget |
-| `ehs/baselines.py` | LightGBM and the previous-price baseline |
+| `ehs/baselines.py`, `ehs/more_baselines.py` | LightGBM; XGBoost and Random Forest; the valuations with no model (previous price, comparables) |
+| `ehs/retro.py`, `ehs/static/` | the figure style; the coastline (Natural Earth 1:50m, public domain) |
 | `ehs/report.py`, `ehs/readme_tables.py` | figures and the tables in this README |
 | `results/` | one JSON per run, the predictions, `summary.csv`, `subgroups.csv` |
 | `PREREGISTRATION.md` | the plan, committed before any run |

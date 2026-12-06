@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .venv/
 results/lgbm_last.log
+results/trees_last.log

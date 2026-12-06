@@ -19,11 +19,14 @@ MODEL = {
     "TabPFN v4": dict(color=RED, marker="o", ls="-", label="TabPFN-4"),
     "TabPFN v3.5": dict(color=BLUE, marker="s", ls="--", label="TabPFN-3.5"),
     "LightGBM": dict(color=GREEN, marker="P", ls="-.", label="LightGBM"),
+    "XGBoost": dict(color=MAGENTA, marker="^", ls=":", label="XGBoost"),
+    "Random Forest": dict(color=CYAN, marker="D", ls=(0, (5, 1, 1, 1)), label="Random Forest"),
 }
+# Groups of test homes: black ink, told apart by marker and line.
 GROUP = {
     "A": dict(color=BLACK, marker="o", ls="-"),
-    "B": dict(color=MAGENTA, marker="^", ls="--"),
-    "C": dict(color=CYAN, marker="D", ls="-."),
+    "B": dict(color=BLACK, marker="^", ls="--"),
+    "C": dict(color=BLACK, marker="D", ls=":"),
 }
 
 

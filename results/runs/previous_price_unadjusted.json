@@ -1,0 +1,15 @@
+{
+  "name": "previous_price_unadjusted",
+  "model": "previous price, not moved by the index",
+  "n_test": 77686,
+  "finished_at": "2026-12-06T00:03:34+00:00",
+  "git_commit": "e78ab50",
+  "metrics": {
+    "n": 77686,
+    "mdape": 0.28848847231200203,
+    "ppe10": 0.1789511623715985,
+    "ppe20": 0.35302371083592926,
+    "rmse_log": 0.6309696961899961,
+    "mae_log": 0.46037089811875526
+  }
+}

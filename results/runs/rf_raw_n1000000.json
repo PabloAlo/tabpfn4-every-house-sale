@@ -1,0 +1,50 @@
+{
+  "name": "rf_raw_n1000000",
+  "model": "Random Forest",
+  "features": "raw",
+  "feature_columns": [
+    "easting",
+    "northing",
+    "date",
+    "ptype",
+    "new_build",
+    "leasehold",
+    "paon_num",
+    "saon_num",
+    "has_saon",
+    "hpi_lag2"
+  ],
+  "n_context": 1000000,
+  "n_test": 100000,
+  "params": {
+    "n_estimators": 100,
+    "min_samples_leaf": 20,
+    "max_features": 0.5,
+    "n_jobs": 16,
+    "random_state": 0,
+    "max_samples": 500000
+  },
+  "started_at": "2026-12-06T00:31:23+00:00",
+  "finished_at": "2026-12-06T00:31:29+00:00",
+  "seconds_client": {
+    "load": 0.08,
+    "fit": 6.52,
+    "predict": 0.05
+  },
+  "client": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "logical_cpus": 32,
+    "ram_gb": 30.9,
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "git_commit": "e78ab50",
+  "metrics": {
+    "n": 100000,
+    "mdape": 0.1802495396274249,
+    "ppe10": 0.29544,
+    "ppe20": 0.54259,
+    "rmse_log": 0.3311084366344493,
+    "mae_log": 0.24260334600002031
+  }
+}

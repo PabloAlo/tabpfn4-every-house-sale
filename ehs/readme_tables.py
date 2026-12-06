@@ -22,9 +22,9 @@ def pct(v: float) -> str:
 
 def curve_table(df: pd.DataFrame) -> str:
     rows = []
-    specs = [("TabPFN-4", "TabPFN v4", "raw"), ("TabPFN-3.5", "TabPFN v3.5", "raw"), ("LightGBM", "LightGBM", "raw"),
-             ("TabPFN-4", "TabPFN v4", "repeat"), ("TabPFN-3.5", "TabPFN v3.5", "repeat"),
-             ("LightGBM", "LightGBM", "repeat")]
+    specs = [(lab, fam, feats) for feats in ["raw", "repeat"]
+             for lab, fam in [("TabPFN-4", "TabPFN v4"), ("TabPFN-3.5", "TabPFN v3.5"), ("LightGBM", "LightGBM"),
+                              ("XGBoost", "XGBoost"), ("Random Forest", "Random Forest")]]
     for label, fam, feats in specs:
         d = df[(df["family"] == fam) & (df["features"] == feats) & (df["seed"].fillna(0) == 0)]
         if fam.startswith("TabPFN"):
@@ -138,8 +138,13 @@ def repeat_sales_line() -> str:
     r = json.loads((RESULTS / "runs" / "repeat_sales_hpi.json").read_text())
     homes = pd.read_parquet(PREDS / "repeat_sales_hpi.parquet", columns=["tid"])
     test = load_test(["tid", TARGET])
-    out = [f"| previous price × local price index change | {pct(r['metrics']['mdape'])} | "
-           f"{pct(r['metrics']['ppe10'])} |"]
+    out = []
+    for name, label in [("previous_price_unadjusted", "previous price as it was"),
+                        ("repeat_sales_hpi", "previous price × local price index change")]:
+        f = RESULTS / "runs" / f"{name}.json"
+        if f.exists():
+            m = json.loads(f.read_text())["metrics"]
+            out.append(f"| {label} | {pct(m['mdape'])} | {pct(m['ppe10'])} |")
     for label, name in [("TabPFN-4, history columns, 10M rows", "tabpfn-v4_repeat_n10000000_s0_e1"),
                         ("LightGBM, history columns, 10M rows", "lgbm_repeat_n10000000")]:
         f = PREDS / f"{name}.parquet"
@@ -148,8 +153,20 @@ def repeat_sales_line() -> str:
         pr = pd.read_parquet(f, columns=["tid", "pred_median"]).merge(homes, on="tid").merge(test, on="tid")
         ape = np.abs(np.exp(pr["pred_median"]) - np.exp(pr[TARGET])) / np.exp(pr[TARGET])
         out.append(f"| {label} | {pct(float(np.median(ape)))} | {pct(float(np.mean(ape <= 0.10)))} |")
-    return (f"On the {r['metrics']['n']:,} test homes that were sold before:\n\n"
+    text = (f"On the {r['metrics']['n']:,} test homes that were sold before:\n\n"
             "| Method | MdAPE | within 10% |\n|---|---|---|\n" + "\n".join(out))
+    f = RESULTS / "runs" / "comparables_postcode.json"
+    if f.exists():
+        c = json.loads(f.read_text())
+        tab = PREDS / "tabpfn-v4_repeat_n10000000_s0_e1.parquet"
+        m4 = json.loads((RESULTS / "runs" / "tabpfn-v4_repeat_n10000000_s0_e1.json").read_text())["metrics"]
+        text += ("\n\nOn all 100,000 test homes, a valuation with no model: the median of the 2024-25 sales of the"
+                 " same type at the same postcode, moved by the local index (the local authority's median where the"
+                 f" postcode had none; postcode level for {100 * c['share_from_postcode']:.0f}% of the homes):\n\n"
+                 "| Method | MdAPE | within 10% |\n|---|---|---|\n"
+                 f"| comparables, same postcode and type | {pct(c['metrics']['mdape'])} | {pct(c['metrics']['ppe10'])} |\n"
+                 f"| TabPFN-4, history columns, 10M rows | {pct(m4['mdape'])} | {pct(m4['ppe10'])} |")
+    return text
 
 
 def main() -> None:

@@ -27,8 +27,9 @@ GROUPS: dict[str, list[dict]] = {
     "seeds": [dict(version="v4", features=f, n=n, seed=s, estimators=1)
               for f in ["raw", "repeat"] for n in SMALL for s in (1, 2)],
     "v35": [dict(version="v3.5", features=f, n=n, estimators=1) for f in ["raw", "repeat"] for n in V35],
-    "checks": [dict(version="v4", features="repeat", n=100_000, estimators=None),
-               dict(version="v4", features="repeat", n=10_000_000, estimators=None)],
+    # The server default (four estimators) at 100k rows. A second check at 10M rows (2.38M credits) was
+    # charged but did not finish (the client restarted) and is not in the results.
+    "checks": [dict(version="v4", features="repeat", n=100_000, estimators=None)],
 }
 ORDER = ["v4_raw", "v4_repeat", "seeds", "v35", "checks"]
 
