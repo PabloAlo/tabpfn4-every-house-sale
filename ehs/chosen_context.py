@@ -1,7 +1,7 @@
 """Choosing the context: the comparables of the homes to value instead of a random sample.
 
     python -m ehs.chosen_context --features raw --n 300000 --k 30 --homes 10000 [--source pool]
-                                 [--exclude-own] [--model lgbm|xgb] [--dry-run]
+                                 [--exclude-own] [--model lgbm|xgb] [--dry-run] [--max-credits N]
 
 Pilot A of PREREGISTRATION_2.md, and its finals (--homes 100000). For each home to value, its K
 nearest earlier sales: postcode centroids by distance (its own postcode first), and within a
@@ -12,7 +12,9 @@ estimator, as the curve. `--source pool` picks only from the 10M pool (the newes
 `--exclude-own` leaves out the home's own earlier sales.
 
 `--model lgbm` or `xgb` fits LightGBM or XGBoost on the same chosen context, with the curve's settings
-(ehs.baselines, ehs.more_baselines). Writes results/runs/<name>.json and results/preds/<name>.parquet.
+(ehs.baselines, ehs.more_baselines). `--max-credits` stops before the fit when the server's estimate is
+higher. The chosen rows are cached (EHS_OUT/chosen/rows_<...>.npy), so the trees get the very rows TabPFN
+got. Writes results/runs/<name>.json and results/preds/<name>.parquet.
 """
 from __future__ import annotations
 
@@ -210,20 +212,32 @@ def main(argv: list[str] | None = None) -> dict:
     p.add_argument("--exclude-own", action="store_true")
     p.add_argument("--model", default="tabpfn", choices=["tabpfn", "lgbm", "xgb"])
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--max-credits", type=int, default=None, help="spend nothing if the estimate is higher")
     a = p.parse_args(argv)
     name = run_name(a.features, a.n, a.k, a.source, a.exclude_own, a.homes, a.model)
     timer = Timer()
     test = load_test()
     homes = test if a.homes >= len(test) else test.sample(n=a.homes, random_state=SEED)
     homes = homes.sort_values("tid").reset_index(drop=True)
-    with timer("index"):
-        idx = Index(a.source)
-    with timer("choose"):
-        picks, info = idx.choose(homes, a.k, a.exclude_own)
-    del idx
-    with timer("fill"):
-        rows, n_fill = fill_and_shuffle(picks, a.n)
-    info["fill_rows"] = n_fill
+    own = "-noown" if a.exclude_own else ""
+    cache = CACHE / f"rows_{a.source}-k{a.k}{own}_n{a.n}_h{a.homes}.npz"
+    if cache.exists():
+        z = np.load(cache, allow_pickle=False)
+        rows, info = z["rows"], json.loads(str(z["info"]))
+    else:
+        with timer("index"):
+            idx = Index(a.source)
+        with timer("choose"):
+            picks, info = idx.choose(homes, a.k, a.exclude_own)
+        del idx
+        with timer("fill"):
+            rows, n_fill = fill_and_shuffle(picks, a.n)
+        del picks
+        info["fill_rows"] = n_fill
+        CACHE.mkdir(parents=True, exist_ok=True)
+        np.savez(cache, rows=rows, info=json.dumps(info))
+    import hashlib
+    info["rows_sha256"] = hashlib.sha256(np.ascontiguousarray(rows).tobytes()).hexdigest()
     feats = FEATURE_SETS[a.features]
     with timer("load"):
         ctx = read_rows(rows, feats + [TARGET])
@@ -248,6 +262,8 @@ def main(argv: list[str] | None = None) -> dict:
     print(f"{name}: {len(Xc):,} x {Xc.shape[1]} context, {len(Xt):,} homes -> {estimate:,} credits")
     if a.dry_run:
         return {"name": name, "estimate": estimate, **info}
+    if a.max_credits is not None and estimate > a.max_credits:
+        raise SystemExit(f"estimate {estimate:,} is above --max-credits {a.max_credits:,}: nothing spent")
     before, started = credits_used(tc), now()
     with timer("total_api"):
         out, server_timings, meta = fit_predict(tc, "v4", a.features, Xc, yc, Xt, 1, timer)
