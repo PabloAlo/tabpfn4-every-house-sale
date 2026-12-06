@@ -1,0 +1,59 @@
+{
+  "name": "tabpfn-v4_repeat_chosen-history-k30_n300000_h10000_thinking-micro",
+  "model": "TabPFN v4 Thinking",
+  "effort": "micro",
+  "metric": "median_absolute_error",
+  "features": "repeat",
+  "batch": 0,
+  "n_context": 300000,
+  "n_test": 10000,
+  "started_at": "2026-12-06T13:00:26+00:00",
+  "finished_at": "2026-12-06T13:04:54+00:00",
+  "seconds_client": {
+    "fit": 249.14,
+    "predict": 18.61
+  },
+  "credits": {
+    "fit_max": 247200,
+    "predict_max": 394916,
+    "used_before": 20063980,
+    "after_fit": 20257752,
+    "used_after": 20652668,
+    "used": 588688
+  },
+  "client": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "logical_cpus": 32,
+    "ram_gb": 30.9,
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "git_commit": "36ee71b",
+  "metrics": {
+    "n": 10000,
+    "mdape": 0.0848136796183934,
+    "ppe10": 0.5588,
+    "ppe20": 0.8129,
+    "rmse_log": 0.19651612688195846,
+    "mae_log": 0.12953903827667237,
+    "coverage80": 0.7879,
+    "width80_log": 0.34361886978149414
+  },
+  "against_standard": {
+    "standard_run": "tabpfn-v4_repeat_chosen-history-k30_n300000_h10000_s0_e1",
+    "mdape_a": 0.084813630910026,
+    "mdape_b": 0.08601858577409266,
+    "mdape_diff": -0.0012049548640666596,
+    "mdape_diff_ci95": [
+      -0.0024033215111829926,
+      -5.449686720459867e-05
+    ],
+    "ppe10_a": 0.5588,
+    "ppe10_b": 0.5588,
+    "ppe10_diff_ci95": [
+      -0.005099999999999993,
+      0.00480250000000001
+    ],
+    "rule_holds": false
+  }
+}
