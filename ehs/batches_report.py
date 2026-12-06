@@ -1,4 +1,5 @@
 """Exploratory, after the finals of pilot A: the 100,000 test homes valued in ten batches of 10,000, each with its
+own 300k context of comparables (30 per home), instead of one context for all of them.
 
     python -m ehs.batches_report
 """

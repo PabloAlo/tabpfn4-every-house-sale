@@ -1,4 +1,5 @@
 """More references, all local: XGBoost and Random Forest on the same contexts, and two valuations
+with no model at all (the previous price as it was, and the recent sales at the same postcode).
 
     python -m ehs.more_baselines --model xgb --features repeat --n 1000000
     python -m ehs.more_baselines --model rf --features raw --n all
