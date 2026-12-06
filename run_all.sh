@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One command from the public files to the figures.
-#   TABPFN_TOKEN=... ./run_all.sh            (about 5.6 GB of downloads, 5M TabPFN credits, about 2 h)
+#   TABPFN_TOKEN=... ./run_all.sh            (about 5.6 GB of downloads, 8.6M TabPFN credits, about 3 h)
 #   ./run_all.sh --dry-run                   (prints the credit budget of every run, spends nothing)
 #   ./run_all.sh --quick                     (one point of the curve on 10,000 homes: 12,000 credits)
 set -euo pipefail
@@ -18,8 +18,11 @@ for f in repeat raw; do for n in 100000 300000 1000000 3000000 10000000 all; do
 for m in xgb rf; do for f in repeat raw; do for n in 100000 300000 1000000 3000000 10000000; do
   python -m ehs.more_baselines --model "$m" --features "$f" --n "$n"; done; done; done
 ./ehs/pilot_chosen_queue.sh && ./ehs/pilot_chosen_trees.sh && python -m ehs.pilot_chosen_report
+./ehs/final_chosen_queue.sh tabpfn && ./ehs/final_chosen_queue.sh trees && python -m ehs.final_chosen_report
+./ehs/batches_queue.sh && python -m ehs.batches_report
 ./ehs/pilot_loss_queue.sh
 python -m ehs.pilot_group
 python -m ehs.report
 python -m ehs.report2
+python -m ehs.report_finals
 python -m ehs.readme_tables

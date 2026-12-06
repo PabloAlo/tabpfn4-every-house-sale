@@ -1,0 +1,70 @@
+{
+  "name": "xgb_raw_chosen-history-k100_n10000000_h100000",
+  "model": "XGBoost",
+  "features": "raw",
+  "feature_columns": [
+    "easting",
+    "northing",
+    "date",
+    "ptype",
+    "new_build",
+    "leasehold",
+    "paon_num",
+    "saon_num",
+    "has_saon",
+    "hpi_lag2"
+  ],
+  "context": {
+    "kind": "chosen",
+    "source": "history",
+    "k": 100,
+    "exclude_own": false,
+    "picks": 10000000,
+    "picks_unique": 8170964,
+    "share_from_own_postcode": 0.4159996,
+    "median_distance_m": 48.010415536631214,
+    "share_within_1km": 0.9921829,
+    "median_age_years": 14.55441478439425,
+    "fill_rows": 1829036,
+    "rows_sha256": "68dbe1b824109491fdb75456473aeb8c8a016ce845f457ee6732879dba2a06c1"
+  },
+  "n_context": 10000000,
+  "n_test": 100000,
+  "params": {
+    "n_estimators": 8000,
+    "learning_rate": 0.1,
+    "max_depth": 0,
+    "max_leaves": 255,
+    "grow_policy": "lossguide",
+    "min_child_weight": 50,
+    "colsample_bytree": 0.9,
+    "tree_method": "hist",
+    "n_jobs": 16,
+    "random_state": 0,
+    "early_stopping_rounds": 100
+  },
+  "best_iteration": 8000,
+  "started_at": "2026-12-06T13:07:09+00:00",
+  "finished_at": "2026-12-06T13:19:16+00:00",
+  "seconds_client": {
+    "load": 3.48,
+    "fit": 726.01,
+    "predict": 0.54
+  },
+  "client": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "logical_cpus": 32,
+    "ram_gb": 30.9,
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "git_commit": "31552fa",
+  "metrics": {
+    "n": 100000,
+    "mdape": 0.15722744166851044,
+    "ppe10": 0.33716,
+    "ppe20": 0.60289,
+    "rmse_log": 0.28941863775253296,
+    "mae_log": 0.21142351627349854
+  }
+}
