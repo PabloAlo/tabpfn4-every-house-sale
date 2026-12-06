@@ -232,9 +232,10 @@ line: the 300k comparables context. TabPFN-4 with one estimator; the trees with 
   11.02% (11.11% and 11.06%).
 - Of the picked sales, 81.6% are from the home's own postcode and 99.8% lie within 1 km; their
   median age is 9.8 years.
-- A 300k context of comparables costs what any 300k context costs (49,063 credits). On 10,000
-  homes, building the index and picking took about 6 seconds on the client, and TabPFN-4's fit and
-  predict 9 seconds.
+- Choosing the rows does not change the price, which depends only on the table's size: each 300k
+  context on 10,000 homes cost 49,063 credits (49,365 with the history columns). Building the
+  index, picking the rows and loading them took about 6 seconds on the client, and TabPFN-4's fit
+  and predict 9 seconds.
 
 The pre-registered next step, contexts of comparables with 1M and 10M rows for all 100,000 test
 homes, has not been run.
