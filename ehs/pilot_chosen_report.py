@@ -1,11 +1,6 @@
 """Pilot A against its rule (PREREGISTRATION_2.md): chosen contexts against random ones, same homes.
 
     python -m ehs.pilot_chosen_report
-
-The random contexts are the saved curve runs (results/preds/tabpfn-v4_<features>_n<N>_s0_e1),
-restricted to the pilot's 10,000 homes: test rows do not see each other, so a subset of a run is a
-run on that subset. Differences in MdAPE and PPE10 with 95% intervals from a paired bootstrap over
-homes (2,000 resamples). Writes results/pilot_chosen.json.
 """
 from __future__ import annotations
 

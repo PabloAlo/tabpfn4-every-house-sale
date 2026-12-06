@@ -2,11 +2,6 @@
 
     python -m ehs.final_chosen_report && python -m ehs.batches_report    # first
     python -m ehs.report_finals                                           # figures/chosen_finals.png
-
-All 100,000 test homes. Lines: random rows of the newest 10M sales (the curve). Filled markers: one
-context of comparables for all the homes, 1M rows (10 per home) and 10M (100 per home). Stars: the
-homes in ten batches of 10,000, each valued with its own 300k comparables (30 per home), so ten calls
-of 300k rows. TabPFN-4 with one estimator; LightGBM and XGBoost with the curve's settings.
 """
 from __future__ import annotations
 

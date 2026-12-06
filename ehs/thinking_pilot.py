@@ -1,10 +1,6 @@
 """TabPFN-4-Thinking on one batch of 10,000 homes with its 300k comparables (exploratory, after the finals).
 
     python -m ehs.thinking_pilot --features repeat --effort micro [--batch 0] [--dry-run]
-
-Rule, fixed before the run: against the standard run on the same rows and homes (arm A4 for batch 0),
-Thinking is proposed for the other nine batches if MdAPE falls by at least 0.3 points with a 95% paired-bootstrap
-interval below zero. Otherwise one line in the README.
 """
 from __future__ import annotations
 

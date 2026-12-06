@@ -1,11 +1,6 @@
 """Figures and tables of PREREGISTRATION_2.md (no API calls: it reads results/).
 
     python -m ehs.report2
-
-  figures/chosen_context.png     Pilot A: the comparables of the homes to value against random rows
-  figures/mass_appraisal.png     the ratio-study measures of mass appraisal (exploratory)
-  figures/loss_probability.png   Pilot B: the chance of selling below the previous price
-  results/appraisal.csv          COD, PRD, PRB and the share of local authorities within the standard
 """
 from __future__ import annotations
 
@@ -31,8 +26,6 @@ def _ape(pred_log: np.ndarray, log_price: np.ndarray) -> np.ndarray:
     price = np.exp(log_price)
     return np.abs(np.exp(pred_log) - price) / price
 
-
-# --- Pilot A ---------------------------------------------------------------------------------
 
 def fig_chosen() -> None:
     homes = pd.read_parquet(PREDS / "tabpfn-v4_raw_chosen-history-k30_n300000_h10000_s0_e1.parquet",
@@ -89,8 +82,6 @@ def fig_chosen() -> None:
     fig.savefig(FIGURES / "chosen_context.png")
     plt.close(fig)
 
-
-# --- Ratio study (exploratory) -----------------------------------------------------------------
 
 def _cod_prd_prb(price: np.ndarray, value: np.ndarray) -> tuple[float, float, float]:
     """IAAO Standard on Ratio Studies (2013): dispersion, price-related differential and bias."""
@@ -149,8 +140,6 @@ def fig_appraisal(t: pd.DataFrame) -> None:
     fig.savefig(FIGURES / "mass_appraisal.png")
     plt.close(fig)
 
-
-# --- Pilot B -----------------------------------------------------------------------------------
 
 def fig_loss() -> None:
     from .loss_classifier import implied, test_resales

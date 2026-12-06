@@ -3,9 +3,6 @@
     python -m ehs.plan --dry-run          # the credit estimate of every run not done yet
     python -m ehs.plan                    # run them in order; a run whose JSON exists is skipped
     python -m ehs.plan --only v4_raw      # one group
-
-The curve uses one estimator per run (`n_estimators=1`): with the server default of four, every
-point from 1M rows up costs four times as much. Two runs check the default (`checks`).
 """
 from __future__ import annotations
 

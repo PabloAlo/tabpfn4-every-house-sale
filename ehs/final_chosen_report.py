@@ -1,21 +1,6 @@
 """Finals of pilot A (PREREGISTRATION_2.md): contexts of comparables with 1M and 10M rows, all 100,000 test homes.
 
     python -m ehs.final_chosen_report
-
-Written and committed before the final runs. The pre-registration fixes these runs, not a new hypothesis, so
-the comparisons below are descriptive. K = context rows / test homes, as in the pilot (10 at 1M, 100 at 10M).
-All on the same 100,000 test homes; MdAPE and PPE10 with 95% intervals of the differences from a paired
-bootstrap over homes (2,000 resamples, as in the pilot):
-
-1. comparables against random rows of the same size: TabPFN-4, raw and repeat features, 1M and 10M rows;
-2. comparables with 1M rows against random rows with 10M;
-3. comparables with 10M rows against comparables with 1M;
-4. LightGBM and XGBoost on the same rows: against their random rows of the same size, and against TabPFN-4;
-5. consistency with the pilot: on its 10,000 homes, the 1M comparables (K = 10) against arm A3 (100k, K = 10).
-
-Then, exploratory as the README's ratio study: COD, PRD and PRB (IAAO 2013) of each TabPFN-4 final and of
-the random context of the same size, with the share of local authorities (100 or more test sales) whose COD
-is within 15. Writes results/final_chosen.json.
 """
 from __future__ import annotations
 

@@ -1,13 +1,8 @@
 """More references, all local: XGBoost and Random Forest on the same contexts, and two valuations
-with no model at all (the previous price as it was, and the recent sales at the same postcode).
 
     python -m ehs.more_baselines --model xgb --features repeat --n 1000000
     python -m ehs.more_baselines --model rf --features raw --n all
     python -m ehs.more_baselines --rules          # previous price unadjusted, and comparables
-
-XGBoost mirrors the LightGBM settings (leaf-wise trees of up to 255 leaves, learning rate 0.1, early
-stopping on a random 2% of its own training rows). Random Forest grows 100 trees, each on 500,000 rows
-drawn from the context (all of them for smaller contexts), leaves of at least 20 sales. No tuning.
 """
 from __future__ import annotations
 

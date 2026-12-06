@@ -1,9 +1,6 @@
 """Tables and figures from the saved runs (no API calls: it reads results/).
 
     python -m ehs.report
-
-Writes results/summary.csv, results/summary.md, results/subgroups.csv, results/same_home_bootstrap.csv
-and figures/*.png.
 """
 from __future__ import annotations
 
@@ -154,9 +151,7 @@ def _ape(pr: pd.DataFrame) -> np.ndarray:
 
 
 def subgroup_table(df: pd.DataFrame) -> pd.DataFrame:
-    """MdAPE by fixed groups of test homes, and, within group A, by whether the home's previous
-    sale is in this context. The pool is in a random order, so for a context of N rows that is
-    a coin toss for each home: the in/out comparison within A is a randomised experiment."""
+    """MdAPE by fixed groups of test homes, and, within group A, by whether the home's previous sale is in this context."""
     test = load_test(["tid", TARGET, "prev_tid", "prev_rank", "la"])
     group = np.where(test["prev_tid"].isna(), "C", np.where(test["prev_rank"].notna(), "A", "B"))
     test = test.assign(group=group)
@@ -186,8 +181,7 @@ def subgroup_table(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def same_home_bootstrap(n_boot: int = 2000, seed: int = 0) -> pd.DataFrame:
-    """Relative difference of MdAPE, own earlier sale in the context vs not (group A, raw columns),
-    with a 95% bootstrap interval over homes."""
+    """Relative difference of MdAPE, own earlier sale in the context vs not (group A, raw columns), with a 95% bootstrap interval over homes."""
     test = load_test(["tid", TARGET, "prev_rank"])
     test = test[test["prev_rank"].notna()]
     rng = np.random.default_rng(seed)
@@ -307,9 +301,7 @@ def fig_map() -> None:
 
 
 def pick_case() -> pd.Series:
-    """A typical case, picked by a fixed rule: semi-detached test homes whose previous sale enters the
-    context only at 10M rows (pool rank 3M or more); among them, the home whose gain in absolute
-    percentage error from 100k to 10M rows (register columns) is closest to the median gain."""
+    """A typical case, picked by a fixed rule: semi-detached test homes whose previous sale enters the context only at 10M rows (pool rank 3M or more); among them, the home whose gain in absolute percentage error from 100k to 10M rows (register columns) is closest to the median gain."""
     test = load_test(["tid", TARGET, "prev_rank", "ptype", "easting", "northing", "prev_log_price_adj",
                       "prev_years"])
     a = pd.read_parquet(PREDS / "tabpfn-v4_raw_n100000_s0_e1.parquet", columns=["tid", "pred_median"])

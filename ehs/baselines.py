@@ -3,9 +3,6 @@
     python -m ehs.baselines --features repeat --n 1000000      # one LightGBM context
     python -m ehs.baselines --features repeat --n all           # all 29.4M sales before 2026
     python -m ehs.baselines --repeat-sales                      # previous price x index change
-
-LightGBM gets the same features and contexts as TabPFN, early-stopped on a random 2% of its own
-training rows (no test rows involved), with one fixed set of settings (no tuning).
 """
 from __future__ import annotations
 

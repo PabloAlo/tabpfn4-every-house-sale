@@ -1,16 +1,6 @@
 """Download the three public files into data/raw (or EHS_RAW).
 
     python -m ehs.download
-
-- HM Land Registry Price Paid Data, complete file (~5.6 GB), Open Government Licence v3.0.
-  The address fields are for personal or non-commercial use (Royal Mail and OS terms);
-  this project uses them only to tell one home from another and publishes none of them.
-- OS Code-Point Open (postcode centroids, ~15 MB), Open Government Licence v3.0.
-- UK House Price Index, full file, Open Government Licence v3.0.
-
-The register is updated every month, so a later download gives a few more sales; the build
-script fixes the test period and the pool by date, and `results/` keeps the run records of the
-version used here (sha256 in data/raw/SHA256SUMS after a download).
 """
 from __future__ import annotations
 

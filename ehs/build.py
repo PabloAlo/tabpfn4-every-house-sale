@@ -1,18 +1,6 @@
 """Build the modelling tables from the three raw files, with DuckDB.
 
     python -m ehs.build
-
-Reads RAW_DIR/{pp-complete.csv, codepo_gb.zip, UK-HPI-full-file-*.csv} and writes to OUT_DIR:
-
-  history.parquet     every eligible sale before TEST_START (1995 on), with its features
-  pool.parquet        the newest POOL_SIZE rows of history, with `rank`, a fixed random
-                      permutation: the context of size N is `rank < N`, so samples are nested
-  test.parquet        TEST_N random sales of [TEST_START, TEST_END), with `prev_rank`, the rank
-                      in the pool of the home's previous sale (null if that sale is not in the pool)
-  build_summary.json  row counts at every step
-
-If frozen/test_tids.parquet and frozen/pool_order.parquet exist (`python -m ehs.freeze`), the test
-is those sales and the pool those sales in that order, whatever the register's version.
 """
 from __future__ import annotations
 

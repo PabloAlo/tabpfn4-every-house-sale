@@ -1,18 +1,6 @@
 """Pilot: does TabPFN-4 use the previous sale of the same home when that row is in its context?
 
     python -m ehs.pilot [--dry-run]
-
-Test homes: up to 10,000 of the 2026 test sales whose previous sale is in the pool and that have
-a neighbour, a sale of a different home of the same type at the same postcode. Every arm predicts
-the same homes with the same model and the same 40,000 background rows; only 10,000 rows differ:
-
-  same_home   the previous sale of each test home
-  neighbour   the neighbour's sale closest in date to that previous sale (same street-level spot)
-  random      10,000 more random sales
-  repeat      the random context, with the previous sale given as columns instead (feature set "repeat")
-
-No row of a test home is in any context except the previous sales in `same_home`. If TabPFN-4 finds
-the same home in its context, same_home beats neighbour, which holds the same local information.
 """
 from __future__ import annotations
 

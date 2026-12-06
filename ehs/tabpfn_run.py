@@ -3,11 +3,6 @@
     python -m ehs.tabpfn_run --version v4 --features raw --n 1000000
     python -m ehs.tabpfn_run --version v4 --features raw --n 100000 --seed 1
     python -m ehs.tabpfn_run ... --dry-run        # print the credit estimate, spend nothing
-
-Seed 0 takes the first N rows of the pool's fixed permutation, so contexts are nested (the 1M
-context holds the 300k one). Another seed draws a different random N rows of the same pool, to
-show the spread between samples. Each run writes results/runs/<name>.json (sizes, client and
-server timings, credits, metrics) and results/preds/<name>.parquet (the test predictions).
 """
 from __future__ import annotations
 

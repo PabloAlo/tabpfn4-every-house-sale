@@ -1,12 +1,6 @@
 """The quick check (`./run_all.sh --quick`, 12,000 credits): rerun one point of the curve on 10,000 homes.
 
     python -m ehs.quick [--dry-run]
-
-TabPFN-4 with the register's columns, the first 100,000 rows of the pool and one estimator, as the
-published run `tabpfn-v4_raw_n100000_s0_e1`, on 10,000 of the test homes (drawn with the project's
-seed). Test rows do not see each other, so the published run's predictions for those homes are the
-reference. Prints both MdAPEs and how far the two runs' predictions are apart, and writes
-results/quick_check.json.
 """
 from __future__ import annotations
 

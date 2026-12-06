@@ -1,11 +1,6 @@
 """Pilot C (PREREGISTRATION_2.md): does naming the home with `group_col` let TabPFN-4 find its earlier sale?
 
     python -m ehs.pilot_group [--dry-run]
-
-The first pilot's `same_home` and `neighbour` arms, rebuilt exactly as `ehs.pilot` builds them
-(same homes, same 40,000 background rows, server defaults), with the home's id appended as the
-last column and passed as `group_col`. The server turns that column into one categorical feature.
-Rule: same_home with the group at most 11.57% MdAPE (0.90 x 12.86%), neighbour within 3% of 13.99%.
 """
 from __future__ import annotations
 

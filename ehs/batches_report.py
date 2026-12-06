@@ -1,20 +1,6 @@
 """Exploratory, after the finals of pilot A: the 100,000 test homes valued in ten batches of 10,000, each with its
-own 300k context of comparables (30 per home), instead of one context for all of them.
 
     python -m ehs.batches_report
-
-Written and committed before the nine new batches ran, and after the finals had been seen: on the pilot's
-10,000 homes, their comparables did better in a 100k context (arm A3) than inside the 1M context of
-comparables made for all 100,000 homes. Batch 0 is the pilot's homes (arms A1 and A4, already run). On all
-100,000 homes, MdAPE and PPE10 with 95% intervals of the differences from a paired bootstrap over homes
-(2,000 resamples, as in the pilot):
-
-1. the ten batches against one context of comparables for all the homes (1M and 10M rows), raw and repeat;
-2. the ten batches against random rows (1M and 10M);
-3. each batch's MdAPE, with the 10M random context's on the same homes (the spread between batches);
-4. credits: the ten batches' estimates summed, against one run with 1M or 10M rows.
-
-And the ratio study (IAAO 2013) as in ehs.final_chosen_report. Writes results/batches.json.
 """
 from __future__ import annotations
 

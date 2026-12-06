@@ -3,12 +3,6 @@
     python -m ehs.loss_classifier --version v4 --n 100000 [--dry-run]   # a TabPFN classifier run
     python -m ehs.loss_classifier --lgbm 100000                           # LightGBM, same context (or: all)
     python -m ehs.loss_classifier --report                                # the pilot against its rule
-
-Test: the test sales with a previous sale; the label is price < previous price (nominal). Context:
-pool sales with a previous sale, in the pool's fixed random order, `repeat` features. TabPFN with one
-estimator, as the curve. The report also reads the chance from the saved regression runs (normal in
-log price with standard deviation (q90 - q10) / 2.563) and the price-index rule, and writes
-results/pilot_loss.json.
 """
 from __future__ import annotations
 

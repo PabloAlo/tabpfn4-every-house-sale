@@ -1,23 +1,6 @@
 """Choosing the context: the comparables of the homes to value instead of a random sample.
 
     python -m ehs.chosen_context --features raw --n 300000 --k 30 --homes 10000 [--source pool]
-                                 [--exclude-own] [--model lgbm|xgb] [--dry-run] [--max-credits N]
-
-Pilot A of PREREGISTRATION_2.md, and its finals (--homes 100000). For each home to value, its K
-nearest earlier sales: postcode centroids by distance (its own postcode first), and within a
-postcode the most recent sales first. Only the homes' location is used, never their price. The
-picks of all homes are pooled without duplicates, the context is filled up to N rows with pool rows
-in their fixed random order, and its rows are shuffled with the project's seed. TabPFN-4, one
-estimator, as the curve. `--source pool` picks only from the 10M pool (the newest sales);
-`--exclude-own` leaves out the home's own earlier sales.
-
-`--batch B` (0-9, with --homes 10000) values one of ten fixed batches of 10,000 test homes, each with its
-own context; batch 0 is the pilot's homes (exploratory, after the finals: see ehs/batches_report.py).
-
-`--model lgbm` or `xgb` fits LightGBM or XGBoost on the same chosen context, with the curve's settings
-(ehs.baselines, ehs.more_baselines). `--max-credits` stops before the fit when the server's estimate is
-higher. The chosen rows are cached (EHS_OUT/chosen/rows_<...>.npy), so the trees get the very rows TabPFN
-got. Writes results/runs/<name>.json and results/preds/<name>.parquet.
 """
 from __future__ import annotations
 
