@@ -66,13 +66,14 @@ def fig_chosen() -> None:
         ax.axhline(best, color=retro.RED, ls=":", lw=0.8)
         if fs == "raw":
             for run, text, ty in [("tabpfn-v4_raw_chosen-history-k30-noown_n300000_h10000_s0_e1",
-                                   "without the home's own earlier sales", 12.75),
+                                   "without the home's own earlier sales", 12.6),
                                   ("tabpfn-v4_raw_chosen-pool-k30_n300000_h10000_s0_e1",
-                                   "only from the newest 10M sales", 12.2)]:
+                                   "only from the newest 10M sales", 11.95)]:
                 v = md(run)
                 ax.plot([300_000], [v], marker="o", color=retro.RED, mfc="white", ms=4.5, mew=1.0, ls="none")
                 ax.annotate(text, (330_000, v), xytext=(480_000, ty), fontsize=6.5, va="center",
-                            arrowprops=dict(arrowstyle="-", lw=0.5, color=retro.BLACK))
+                            arrowprops=dict(arrowstyle="-", lw=0.5, color=retro.BLACK, relpos=(0, 0.5),
+                                            shrinkA=1.5, shrinkB=3))
         _size_axis(ax)
         retro.title(ax, letter, titles[fs])
         ax.set_ylabel("Median absolute error (%), 10,000 homes")
@@ -165,9 +166,11 @@ def fig_loss() -> None:
     ax.plot([n for n, _ in lg], [v for _, v in lg], color=retro.GREEN, marker="P", ls="-.", lw=1.0,
             label="LightGBM classifier (last point: all 6.09M resales)")
     ax.axhline(tab["index_rule"]["pr_auc"], color=retro.BLACK, ls="--", lw=0.8)
-    ax.text(1.1e5, tab["index_rule"]["pr_auc"] + 0.006, "the price index alone", fontsize=6.5)
+    ax.annotate("the price index alone", (1.1e5, tab["index_rule"]["pr_auc"]), xytext=(0, 2),
+                textcoords="offset points", va="bottom", fontsize=6.5)
     ax.axhline(float(y.mean()), color=retro.BLACK, ls=":", lw=0.8)
-    ax.text(1.1e5, float(y.mean()) + 0.006, f"no skill ({100 * y.mean():.1f}% of resales are losses)", fontsize=6.5)
+    ax.annotate(f"no skill ({100 * y.mean():.1f}% of resales are losses)", (1.1e5, float(y.mean())), xytext=(0, 2),
+                textcoords="offset points", va="bottom", fontsize=6.5)
     _size_axis(ax)
     ax.set_ylabel("Average precision (PR-AUC)")
     ax.set_ylim(0, 0.78)

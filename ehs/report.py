@@ -249,7 +249,7 @@ def fig_same_home(boot: pd.DataFrame, pilot: dict | None) -> None:
 # (codes from the UK HPI file; London = all E09 boroughs).
 CITIES = {"London": "E09", "Birmingham": "E08000025", "Manchester": "E08000003", "Leeds": "E08000035",
           "Bristol": "E06000023", "Cardiff": "W06000015", "Newcastle": "E08000021"}
-LABEL_OFFSET = {"Cardiff": (-8, -16, "right"), "Bristol": (8, 4, "left")}
+LABEL_OFFSET = {"Cardiff": (-8, -26, "right"), "Bristol": (8, 4, "left")}
 
 
 def fig_map() -> None:
@@ -282,8 +282,8 @@ def fig_map() -> None:
             ax.plot(coast[k][:, 0], coast[k][:, 1], color=retro.BLACK, lw=0.5, zorder=0)
         for name, x, y in cities:
             dx, dy, ha = LABEL_OFFSET.get(name, (8, 6, "left"))
-            ax.plot([x], [y], marker="o", ms=2.5, color=retro.BLACK, zorder=3)
-            ax.text(x + dx, y + dy, name, fontsize=6.5, ha=ha, zorder=3)
+            ax.plot([x], [y], marker="o", ms=3, color=retro.BLACK, mec="white", mew=0.6, zorder=3)
+            ax.text(x + dx, y + dy, name, fontsize=7, ha=ha, zorder=4, path_effects=retro.HALO)
         ax.set_xlim(130, 670)
         ax.set_ylim(0, 670)
         ax.set_aspect("equal")
@@ -295,7 +295,7 @@ def fig_map() -> None:
         cb.outline.set_linewidth(0.8)
         x0, y0 = 500, 30
         ax.plot([x0, x0 + 100], [y0, y0], color=retro.BLACK, lw=2)
-        ax.text(x0 + 50, y0 + 12, "100 km", ha="center", fontsize=7)
+        ax.text(x0 + 50, y0 + 12, "100 km", ha="center", fontsize=7, path_effects=retro.HALO)
     fig.savefig(FIGURES / "map_england_wales.png")
     plt.close(fig)
 
@@ -333,6 +333,8 @@ def fig_case_study() -> dict:
     ax.plot([0], [0], marker="*", ms=14, color=retro.BLUE, ls="none", label="the home sold in 2026")
     ax.set_xlim(-1.5, 1.5)
     ax.set_ylim(-1.5, 1.5)
+    ax.set_xticks([-1, -0.5, 0, 0.5, 1])
+    ax.set_yticks([-1, -0.5, 0, 0.5, 1])
     ax.set_aspect("equal")
     ax.set_xlabel("km east of the home")
     ax.set_ylabel("km north of the home")
