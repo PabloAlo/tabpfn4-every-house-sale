@@ -80,7 +80,7 @@ sales. The short bars at 100k and 300k span three random contexts. One estimator
 The pilot and the analysis plan were committed before the first model ran
 ([PREREGISTRATION.md](PREREGISTRATION.md), commit `dcf5826`). Since then, each TabPFN run uses one
 estimator instead of the server's four, for cost (with four, every point from 1M rows up costs
-2.37M credits instead of 0.59M; the check below shows what four add at 100k rows), and the history
+2.37M to 2.38M credits instead of 0.59M; the check below shows what four add at 100k rows), and the history
 columns ran at all five sizes instead of three. Credits per run are the API's quoted price, which
 matched the account counter whenever a run was alone. Three more pilots, written after the main
 results were in, have their own plan and rules ([PREREGISTRATION_2.md](PREREGISTRATION_2.md),
@@ -283,10 +283,10 @@ Credits are those of the register's columns; with the previous sale they are 0.2
   context: 10.59% to 11.41% against 12.81% to 13.64%, and 8.36% to 8.80% against 8.76% to 9.22%.
 - They are also cheaper and quicker: 490,630 credits for the 100,000 homes against 592,973 for one
   call, and 1.1 to 2.5 minutes of TabPFN time against 7.3 to 7.6 for a 10M-row call.
-- LightGBM and XGBoost gain from the same rows too, less than TabPFN-4: 0.4 to 0.7 points with the
-  register's columns (15.87% and 15.72% at 10M rows), and with the previous sale up to 0.3 points
-  at 1M and nothing at 10M. On the same rows TabPFN-4 is ahead of both by 2.7 to 4.7 points with the
-  register's columns and 1.3 to 1.7 with the previous sale.
+- LightGBM and XGBoost gain from the same rows too: 0.4 to 0.7 points with the register's columns
+  (15.87% and 15.72% at 10M rows), and with the previous sale up to 0.3 points at 1M and nothing at
+  10M. On the same rows TabPFN-4 is ahead of both by 2.7 to 4.7 points with the register's columns
+  and 1.3 to 1.7 with the previous sale.
 - TabPFN-4-Thinking, which the documentation suggests above 100,000 rows, was tried on the pilot's
   batch with the previous sale as columns (micro effort, median absolute error as its metric):
   8.48% against 8.60% (95% interval of the difference −0.24 to −0.01 points), for 588,688 credits
@@ -374,7 +374,7 @@ in bins of the predicted chance.*
 the API; LightGBM, XGBoost and Random Forest on the local CPU (16 threads). (b) Credits per TabPFN run, one estimator, as quoted by the API.*
 
 Credits are the price the API quotes for each run (`estimate_cost`). The account's usage counter
-matched it for every run that ran alone; for five runs it also counted other jobs running at the
+matched it for every run that ran alone; for six runs it also counted other jobs running at the
 same time. Client times include serialising and uploading the context (112 MB of compressed parquet at 10M
 rows with the raw columns, 163 MB with the history columns) and downloading the predictions; the
 server columns are Prior Labs' own timings.
@@ -487,6 +487,6 @@ without spending a credit. A TabPFN run whose JSON exists is skipped, so no cred
 Code: Apache-2.0 (`LICENSE`). Contains HM Land Registry data © Crown copyright and database right
 2026, licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and
 database right 2026 (Code-Point Open). Price Paid Data address fields: Royal Mail and Ordnance
-Survey terms for personal and non-commercial use; they are used here only to tell homes apart and
-are not published (the repository holds code and results, and the data download from the public
-URLs).
+Survey terms for personal and non-commercial use; they are used here to tell homes apart and, as
+house and flat numbers, as model columns, and are not published (the repository holds code and
+results, and the data download from the public URLs).
