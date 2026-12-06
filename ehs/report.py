@@ -26,9 +26,16 @@ SIZES = [100_000, 300_000, 1_000_000, 3_000_000, 10_000_000]
 TICKS = ["100k", "300k", "1M", "3M", "10M"]
 
 
+def is_curve_run(name: str) -> bool:
+    """The scale curve and its references; the pilots of PREREGISTRATION_2.md report on their own."""
+    return not (name.startswith("pilot_group") or "_chosen-" in name or "_loss_" in name)
+
+
 def load_runs() -> pd.DataFrame:
     rows = []
     for f in sorted(RUNS.glob("*.json")):
+        if not is_curve_run(f.stem):
+            continue
         r = json.loads(f.read_text())
         m = r.get("metrics", {})
         srv = r.get("seconds_server") or {}

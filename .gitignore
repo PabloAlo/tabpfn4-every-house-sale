@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 results/lgbm_last.log
 results/trees_last.log
+results/*_last.log
+results/*_queue.log
