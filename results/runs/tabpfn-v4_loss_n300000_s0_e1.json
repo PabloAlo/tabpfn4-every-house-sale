@@ -1,0 +1,51 @@
+{
+  "name": "tabpfn-v4_loss_n300000_s0_e1",
+  "model": "TabPFN v4 classifier",
+  "features": "repeat",
+  "n_context": 300000,
+  "context_loss_rate": 0.07305666666666667,
+  "n_test": 77686,
+  "n_estimators": 1,
+  "started_at": "2026-12-06T02:34:41+00:00",
+  "finished_at": "2026-12-06T02:34:47+00:00",
+  "seconds_client": {
+    "load": 0.45,
+    "fit": 1.68,
+    "predict": 4.77
+  },
+  "seconds_server": {
+    "fit": {
+      "elapsed_s": 0.546,
+      "queue_wait_s": 0.266,
+      "train_set_transform_s": 0.28,
+      "fit_s": 0.0
+    },
+    "predict": {
+      "test_set_transform_queue_wait_s": 0.236,
+      "test_set_transform_s": 0.052,
+      "predict_queue_wait_s": 0.0,
+      "predict_s": 3.217
+    }
+  },
+  "credits": {
+    "estimate": 72271,
+    "used": 72271
+  },
+  "client": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "logical_cpus": 32,
+    "ram_gb": 30.9,
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "git_commit": "8afdc9e",
+  "scores": {
+    "pr_auc": 0.44180592486656395,
+    "roc_auc": 0.8840360096938045,
+    "brier": 0.05241474662263174,
+    "log_loss": 0.18306732304737436,
+    "positives": 5767,
+    "n": 77686,
+    "mean_p": 0.06872956232707134
+  }
+}

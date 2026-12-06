@@ -1,0 +1,41 @@
+{
+  "name": "lgbm_loss_nall",
+  "model": "LightGBM classifier",
+  "features": "repeat",
+  "n_context": 6094586,
+  "n_test": 77686,
+  "params": {
+    "objective": "binary",
+    "learning_rate": 0.1,
+    "num_leaves": 255,
+    "min_child_samples": 50,
+    "colsample_bytree": 0.9,
+    "n_estimators": 8000,
+    "n_jobs": 16,
+    "verbose": -1,
+    "random_state": 0
+  },
+  "best_iteration": 169,
+  "seconds_client": {
+    "fit": 15.87,
+    "predict": 0.04
+  },
+  "client": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "logical_cpus": 32,
+    "ram_gb": 30.9,
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "git_commit": "8afdc9e",
+  "finished_at": "2026-12-06T02:35:18+00:00",
+  "scores": {
+    "pr_auc": 0.4241074638468953,
+    "roc_auc": 0.8805346632555984,
+    "brier": 0.05311044431038188,
+    "log_loss": 0.1862073542813352,
+    "positives": 5767,
+    "n": 77686,
+    "mean_p": 0.07087609497994486
+  }
+}
