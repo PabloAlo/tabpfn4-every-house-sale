@@ -36,6 +36,17 @@ sales. The short bars at 100k and 300k span three random contexts. One estimator
   in advance. Three columns with the previous sale halve the error. In the full runs, the effect of
   the home's own row shrinks as the context grows, from 8% at 100k rows to 4% at 3M (a randomised
   comparison, below).
+- Choosing the rows beats adding them. When the context holds each home's nearest earlier sales
+  instead of a random sample, 300k rows value 10,000 test homes with 11.41% error, against 13.64%
+  with 10M random rows (a pre-registered pilot; 95% interval of the difference −2.48 to −1.88
+  points). LightGBM and XGBoost gain less from the same rows.
+- In a valuer's terms (exploratory): with the history columns and 10M rows, 67.6% of 312 local
+  authorities meet the appraisal standard's limit on dispersion (COD 15), against 44.6% with 100k
+  rows and 46.2% for LightGBM with 10M.
+- One regression, two answers. Its predictive distribution also gives the chance of selling below
+  the previous price: at 10M rows it ranks the losses with PR-AUC 0.508 (7.4% of resales are
+  losses). A TabPFN-4 classifier trained on 300k resales gets 0.442; LightGBM on all 6.09M resales,
+  0.424.
 - TabPFN-4 is faster and better than TabPFN-3.5 at the same size. At 1M rows, 14.6% against
   15.7% error, and 14 s against 222 s to predict the 100,000 homes. With a 10M-row context,
   TabPFN-4 took 7.2 minutes to predict them.
@@ -65,7 +76,8 @@ sales. The short bars at 100k and 300k span three random contexts. One estimator
 
 The pilot and the analysis plan were committed before the first model ran
 ([PREREGISTRATION.md](PREREGISTRATION.md), commit `dcf5826`). What changed after that is listed
-under Honest notes.
+under Honest notes. Three more pilots, written after the main results were in, have their own
+plan and rules ([PREREGISTRATION_2.md](PREREGISTRATION_2.md), commit `d2f6118`).
 
 ## Results
 
@@ -183,6 +195,101 @@ TabPFN-4 uses the home's own row as one more comparable sale, and it matters les
 neighbourhood fills in. If the history matters, join it into columns: with them, 100k rows of
 context (10.2%) already beat 10M rows without them (13.1%).
 
+### Choosing the rows: each home's comparables
+
+There are 29.4 million earlier sales and room for 10 million. The curve above fills the context
+with a random sample of the newest. A valuer works the other way round and starts from the sales
+near the home. Pilot A does the same: for each of 10,000 test homes (drawn at random from the
+100,000), the context takes its 30 nearest earlier sales from all 29.4M, the home's own postcode
+first, then the next postcodes by distance, the most recent sales first within a postcode. Only
+the homes' location goes in, never their price. Pooled without duplicates, that makes 296,911
+rows; 3,089 random pool rows fill the context to 300,000.
+
+![Chosen contexts](figures/chosen_context.png)
+
+*Median absolute error on the same 10,000 test homes. Lines: the random contexts of the curve, scored on these homes
+(a test row does not see the other test rows, so a subset of a run is a run on that subset). Large filled markers:
+contexts made of the homes' comparables (10 per home at 100k, 30 per home at 300k). Open circles at 300k in (a): the
+comparables taken only from the newest 10M sales, and the comparables without the home's own earlier sales. Dotted
+line: the 300k comparables context. TabPFN-4 with one estimator; the trees with the curve's settings.*
+
+| TabPFN-4 on 10,000 homes | Register columns | With the previous sale |
+|---|---|---|
+| 300k random rows | 16.24% | 9.92% |
+| 10M random rows | 13.64% | 9.04% |
+| 100k comparables (10 per home) | 11.56% | |
+| 300k comparables (30 per home) | 11.41% | 8.60% |
+
+- The three pre-registered hypotheses hold. 300k comparables beat 3M random rows by 2.95 points
+  (95% interval 2.62 to 3.29), 100k comparables beat 1M random rows by 3.64 points, and picking
+  from all 29.4M sales beats picking from the newest 10M (11.41% against 11.90%).
+- Against 10M random rows, the 300k comparables are 2.23 points better with the register's columns
+  (1.88 to 2.48) and 0.44 points better with the previous sale as columns (0.18 to 0.63).
+- Without each home's own earlier sales the comparables give 12.08%, 0.67 points worse: most of the
+  gain comes from the neighbours.
+- LightGBM and XGBoost gain less from the same rows. With the register's columns they reach 15.85%
+  and 15.58% (18.42% and 18.35% with 300k random rows); with the history columns, 10.82% and
+  11.02% (11.11% and 11.06%).
+- Of the picked sales, 81.6% are from the home's own postcode and 99.8% lie within 1 km; their
+  median age is 9.8 years.
+- A 300k context of comparables costs what any 300k context costs (49,063 credits). On 10,000
+  homes, building the index and picking took about 6 seconds on the client, and TabPFN-4's fit and
+  predict 9 seconds.
+
+The pre-registered next step, contexts of comparables with 1M and 10M rows for all 100,000 test
+homes, has not been run.
+
+### In a valuer's terms (exploratory)
+
+Assessors check a valuation roll with a ratio study (IAAO Standard on Ratio Studies, 2013): the
+ratio of each valuation to its sale price. The coefficient of dispersion (COD) is the mean
+absolute deviation of the ratios from their median, as a percentage of the median; the standard's
+range for single-family homes is 5 to 15 in older or mixed areas (5 to 10 in newer, uniform ones).
+The price-related differential (PRD, 0.98 to 1.03) and bias (PRB, −0.05 to 0.05) check that cheap
+and expensive homes are valued alike. These figures were computed after the main results were seen.
+
+![Mass appraisal](figures/mass_appraisal.png)
+
+*(a) Share of the 312 local authorities with at least 100 test sales whose COD is 15 or less. (b) Median absolute
+error in pounds. Filled markers: with the previous sale as columns; open markers: the register's columns alone.*
+
+| Model | Columns | Context | COD | PRD | PRB | Local authorities with COD ≤ 15 | Median error |
+|---|---|---|---|---|---|---|---|
+| TabPFN-4 | history | 100k | 16.3 | 1.058 | −0.061 | 44.6% | £28,293 |
+| TabPFN-4 | history | 10M | 14.5 | 1.050 | −0.052 | 67.6% | £24,845 |
+| LightGBM | history | 10M | 16.0 | 1.059 | −0.062 | 46.2% | £28,022 |
+| TabPFN-4 | register | 10M | 19.7 | 1.080 | −0.078 | 10.6% | £36,560 |
+
+No model meets the PRD and PRB limits: all of them value expensive homes lower, relative to their
+price, than cheap ones. The full table is `results/appraisal.csv`.
+
+### Selling at a loss: the same model as a classifier
+
+Of the 100,000 test sales, 77,686 have a previous sale, and 5,767 of those (7.42%) sold for less.
+TabPFN-4 gives the chance in two ways: read from the regression's predictive distribution (the
+chance that the log price falls below the previous one, with a normal fitted to its 10% and 90%
+quantiles), or from a classifier trained on the pool's resales. Pilot B asked whether the
+classifier earns bigger runs: it had to beat the regression by 0.02 PR-AUC at 300k rows. It beat it
+by 0.016 (95% interval 0.009 to 0.023), so by the rule the regression's chance is the answer here.
+
+![The chance of a loss](figures/loss_probability.png)
+
+*(a) PR-AUC by context size. The regression's contexts are the curve's (all sales); the classifiers' contexts hold
+resales only. Dashed line: the price index alone (how far the local index says the price has fallen). Dotted line: a
+model with no skill. (b) Calibration on the 77,686 resales: predicted chance against the share that sold at a loss,
+in bins of the predicted chance.*
+
+| Model | Context | PR-AUC | ROC AUC | Brier score |
+|---|---|---|---|---|
+| TabPFN-4 regression (chance read from its quantiles) | 100k | 0.410 | 0.877 | 0.0541 |
+| TabPFN-4 regression (chance read from its quantiles) | 10M | 0.508 | 0.895 | 0.0498 |
+| TabPFN-4 classifier | 100k | 0.424 | 0.880 | 0.0533 |
+| TabPFN-4 classifier | 300k | 0.442 | 0.884 | 0.0524 |
+| TabPFN-3.5 classifier | 100k | 0.404 | 0.875 | 0.0545 |
+| LightGBM classifier | 300k | 0.366 | 0.864 | 0.0560 |
+| LightGBM classifier | all 6.09M resales | 0.424 | 0.881 | 0.0531 |
+| The price index alone | | 0.268 | | |
+
 ### Time and credits
 
 <!-- time:start -->
@@ -279,6 +386,14 @@ LightGBM with all 29.4M earlier sales (1995 onwards) is in the last column of th
   holds code and results, and the data download from the public URLs.
 - One run per point above 300k rows. The spread table shows how much a random context moves
   the error at the small sizes.
+- Naming the home did not help either. TabPFN-4's `group_col` (rows of the same group are
+  related) with the home's id, in the first pilot's arms: 12.89% with the group against 12.86%
+  without when the home's previous sale is in the context, and 13.96% against 13.99% when a
+  neighbour's sale is. The pre-registered bar was 11.57% (pilot C, about 27,000 credits).
+- The second pre-registration came after the main results: the comparables pilot, the classifier
+  and `group_col` were planned knowing the curve. The ratio study and the chance of a loss read
+  from the regression are exploratory.
+- The comparables pilot covers 10,000 of the 100,000 test homes, with one context per arm.
 
 ## Reproduce
 
@@ -287,6 +402,15 @@ uv sync                                   # Python 3.11+
 export TABPFN_TOKEN=...                   # https://platform.priorlabs.ai/account/api-keys
 ./run_all.sh --dry-run                    # downloads, builds the tables, prints the credit budget
 ./run_all.sh                              # everything: about 5M credits and two hours
+```
+
+The second pre-registration's pilots (about 0.33M credits) and its figures:
+
+```bash
+./ehs/pilot_chosen_queue.sh && ./ehs/pilot_chosen_trees.sh && python -m ehs.pilot_chosen_report
+./ehs/pilot_loss_queue.sh
+python -m ehs.pilot_group
+python -m ehs.report2
 ```
 
 `run_all.sh` downloads the three public files (about 5.6 GB), builds the tables with DuckDB
@@ -303,10 +427,13 @@ without spending a credit. A TabPFN run whose JSON exists is skipped, so no cred
 | `ehs/pilot.py` | the pre-registered pilot |
 | `ehs/tabpfn_run.py`, `ehs/plan.py` | one TabPFN run; the planned runs with their credit budget |
 | `ehs/baselines.py`, `ehs/more_baselines.py` | LightGBM; XGBoost and Random Forest; the valuations with no model (previous price, comparables) |
+| `ehs/chosen_context.py`, `ehs/pilot_chosen_report.py` | contexts of each home's comparables (pilot A) and their test |
+| `ehs/loss_classifier.py`, `ehs/pilot_group.py` | the loss classifier (pilot B); `group_col` (pilot C) |
+| `ehs/report2.py` | the figures of the second pre-registration and `results/appraisal.csv` |
 | `ehs/retro.py`, `ehs/static/` | the figure style; the coastline (Natural Earth 1:50m, public domain) |
 | `ehs/report.py`, `ehs/readme_tables.py` | figures and the tables in this README |
 | `results/` | one JSON per run, the predictions, `summary.csv`, `subgroups.csv` |
-| `PREREGISTRATION.md` | the plan, committed before any run |
+| `PREREGISTRATION.md`, `PREREGISTRATION_2.md` | the plan, committed before any run; the three later pilots |
 
 ## Licence and data
 
