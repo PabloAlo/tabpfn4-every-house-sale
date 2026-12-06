@@ -11,6 +11,9 @@ in their fixed random order, and its rows are shuffled with the project's seed. 
 estimator, as the curve. `--source pool` picks only from the 10M pool (the newest sales);
 `--exclude-own` leaves out the home's own earlier sales.
 
+`--batch B` (0-9, with --homes 10000) values one of ten fixed batches of 10,000 test homes, each with its
+own context; batch 0 is the pilot's homes (exploratory, after the finals: see ehs/batches_report.py).
+
 `--model lgbm` or `xgb` fits LightGBM or XGBoost on the same chosen context, with the curve's settings
 (ehs.baselines, ehs.more_baselines). `--max-credits` stops before the fit when the server's estimate is
 higher. The chosen rows are cached (EHS_OUT/chosen/rows_<...>.npy), so the trees get the very rows TabPFN
@@ -168,12 +171,22 @@ def read_rows(rows: np.ndarray, columns: list[str]) -> pd.DataFrame:
     return df.iloc[back].reset_index(drop=True)                 # the order of `rows` (shuffled)
 
 
+def batch_homes(test: pd.DataFrame, batch: int, size: int = 10_000) -> pd.DataFrame:
+    """Ten fixed batches of the test homes: 0 is the pilot's draw, 1-9 split the rest in a seeded order."""
+    first = test.sample(n=size, random_state=SEED)
+    if batch == 0:
+        return first
+    rest = test.drop(first.index).sample(frac=1, random_state=SEED)
+    return rest.iloc[(batch - 1) * size: batch * size]
+
+
 def run_name(features: str, n: int, k: int, source: str, exclude_own: bool, homes: int,
-             model: str = "tabpfn") -> str:
+             model: str = "tabpfn", batch: int | None = None) -> str:
     own = "-noown" if exclude_own else ""
+    b = f"_b{batch}" if batch else ""                   # batch 0 keeps the pilot's name
     if model == "tabpfn":
-        return f"tabpfn-v4_{features}_chosen-{source}-k{k}{own}_n{n}_h{homes}_s0_e1"
-    return f"{model}_{features}_chosen-{source}-k{k}{own}_n{n}_h{homes}"
+        return f"tabpfn-v4_{features}_chosen-{source}-k{k}{own}_n{n}_h{homes}{b}_s0_e1"
+    return f"{model}_{features}_chosen-{source}-k{k}{own}_n{n}_h{homes}{b}"
 
 
 def fit_tree(model: str, features: str, Xc: pd.DataFrame, yc: np.ndarray, Xt: pd.DataFrame,
@@ -213,14 +226,21 @@ def main(argv: list[str] | None = None) -> dict:
     p.add_argument("--model", default="tabpfn", choices=["tabpfn", "lgbm", "xgb"])
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--max-credits", type=int, default=None, help="spend nothing if the estimate is higher")
+    p.add_argument("--batch", type=int, default=None, choices=range(10), help="one of ten batches of 10,000 homes")
     a = p.parse_args(argv)
-    name = run_name(a.features, a.n, a.k, a.source, a.exclude_own, a.homes, a.model)
+    if a.batch is not None and a.homes != 10_000:
+        p.error("--batch needs --homes 10000")
+    name = run_name(a.features, a.n, a.k, a.source, a.exclude_own, a.homes, a.model, a.batch)
     timer = Timer()
     test = load_test()
-    homes = test if a.homes >= len(test) else test.sample(n=a.homes, random_state=SEED)
+    if a.batch is not None:
+        homes = batch_homes(test, a.batch)
+    else:
+        homes = test if a.homes >= len(test) else test.sample(n=a.homes, random_state=SEED)
     homes = homes.sort_values("tid").reset_index(drop=True)
     own = "-noown" if a.exclude_own else ""
-    cache = CACHE / f"rows_{a.source}-k{a.k}{own}_n{a.n}_h{a.homes}.npz"
+    b = f"_b{a.batch}" if a.batch else ""
+    cache = CACHE / f"rows_{a.source}-k{a.k}{own}_n{a.n}_h{a.homes}{b}.npz"
     if cache.exists():
         z = np.load(cache, allow_pickle=False)
         rows, info = z["rows"], json.loads(str(z["info"]))
@@ -273,7 +293,8 @@ def main(argv: list[str] | None = None) -> dict:
                           "pred_mean": np.asarray(out["mean"]), "q10": q[0.1], "q90": q[0.9]})
     record = {
         "name": name, "model": "TabPFN v4", "version": "v4", "features": a.features, "feature_columns": feats,
-        "context": {"kind": "chosen", "source": a.source, "k": a.k, "exclude_own": a.exclude_own, **info},
+        "context": {"kind": "chosen", "source": a.source, "k": a.k, "exclude_own": a.exclude_own, "batch": a.batch,
+                    **info},
         "n_context": int(len(Xc)), "n_test": int(len(Xt)), "n_estimators": 1,
         "started_at": started, "finished_at": now(), "seconds_client": timer.t,
         "seconds_server": server_timings, "server_meta": meta,
