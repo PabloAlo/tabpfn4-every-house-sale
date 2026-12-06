@@ -407,8 +407,8 @@ export TABPFN_TOKEN=...                   # https://platform.priorlabs.ai/accoun
 The register is republished every month with late registrations, so a rebuild from a newer file
 would draw other test homes and another pool order. `frozen/test_tids.parquet` holds the 100,000
 test sales, and `ehs/build.py` uses it when it is there; the pool's order
-(`frozen/pool_order.parquet`, 84 MB) is published next to the repository and works the same way
-once copied into `frozen/`. `ehs/download.py` says whether the file it fetched is the one these
+(`frozen/pool_order.parquet`, 84 MB: transaction ids and ranks only) is attached to the repository's
+release `frozen-2026-12` and works the same way once copied into `frozen/`. `ehs/download.py` says whether the file it fetched is the one these
 results used (SHA-256 in `ehs/download.py`). The quick check reran the 100k-row point with the
 register's columns on 10,000 test homes: MdAPE 16.87% against
 16.87% in the published run, and the largest difference between the two
