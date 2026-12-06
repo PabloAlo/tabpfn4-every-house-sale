@@ -36,16 +36,14 @@ sales. The short bars at 100k and 300k span three random contexts. One estimator
   in advance. Three columns with the previous sale halve the error. In the full runs, the effect of
   the home's own row shrinks as the context grows, from 8% at 100k rows to 4% at 3M (a randomised
   comparison, below).
-- Choosing the rows beats adding them. When the context holds each home's nearest earlier sales
-  instead of a random sample, 300k rows value 10,000 test homes with 11.41% error, against 13.64%
-  with 10M random rows (a pre-registered pilot; 95% interval of the difference −2.48 to −1.88
+- When the context holds each home's nearest earlier sales instead of a random sample, 300k rows
+  value 10,000 test homes with 11.41% error, against 13.64% with 10M random rows (a pre-registered pilot; 95% interval of the difference −2.48 to −1.88
   points). LightGBM and XGBoost gain less from the same rows.
 - In a valuer's terms (exploratory): with the history columns and 10M rows, 67.6% of 312 local
   authorities meet the appraisal standard's limit on dispersion (COD 15), against 44.6% with 100k
   rows and 46.2% for LightGBM with 10M.
-- One regression, two answers. Its predictive distribution also gives the chance of selling below
-  the previous price: at 10M rows it ranks the losses with PR-AUC 0.508 (7.4% of resales are
-  losses). A TabPFN-4 classifier trained on 300k resales gets 0.442; LightGBM on all 6.09M resales,
+- The regression's predictive distribution also gives the chance of selling below the previous
+  price: at 10M rows it ranks the losses with PR-AUC 0.508 (7.4% of resales are losses). A TabPFN-4 classifier trained on 300k resales gets 0.442; LightGBM on all 6.09M resales,
   0.424.
 - TabPFN-4 is faster and better than TabPFN-3.5 at the same size. At 1M rows, 14.6% against
   15.7% error, and 14 s against 222 s to predict the 100,000 homes. With a 10M-row context,
