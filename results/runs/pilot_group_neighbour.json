@@ -1,0 +1,76 @@
+{
+  "name": "pilot_group_neighbour",
+  "arm": "neighbour",
+  "features": "raw",
+  "group_col": "house",
+  "n_context": 49989,
+  "n_test": 10000,
+  "started_at": "2026-12-06T02:24:20+00:00",
+  "finished_at": "2026-12-06T02:24:23+00:00",
+  "seconds_client": {
+    "fit": 0.92,
+    "predict": 2.71
+  },
+  "seconds_server": {
+    "fit": {
+      "elapsed_s": 0.332,
+      "queue_wait_s": 0.211,
+      "train_set_transform_s": 0.121,
+      "fit_s": 0.0
+    },
+    "predict": {
+      "test_set_transform_queue_wait_s": 0.153,
+      "test_set_transform_s": 0.039,
+      "predict_queue_wait_s": 0.0,
+      "predict_s": 2.126
+    }
+  },
+  "server_meta": {
+    "test_set_num_rows": 10000,
+    "test_set_num_cols": 11,
+    "n_estimators": 4,
+    "billing_model_version": "v4",
+    "execution_mode": "standard",
+    "cache_outcome": "not_requested",
+    "task": "regression",
+    "package_version": "10.3.0",
+    "tabpfn_config": {
+      "categorical_features_indices": [
+        3
+      ],
+      "random_state": 0,
+      "inference_config": {
+        "TRANSFORM_DATES": false,
+        "TRANSFORM_TEXT": false
+      },
+      "inference_precision": "auto",
+      "group_col": "house",
+      "ignore_pretraining_limits": false,
+      "fit_mode": "fit_preprocessors",
+      "model_path": "/app/tabpfn_models/tabpfn-v4-20261116.safetensors"
+    }
+  },
+  "credits": {
+    "estimate": 13270,
+    "used": 25270
+  },
+  "client": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "logical_cpus": 32,
+    "ram_gb": 30.9,
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "git_commit": "d2f6118",
+  "metrics": {
+    "n": 10000,
+    "mdape": 0.13959689319654645,
+    "ppe10": 0.3746,
+    "ppe20": 0.6577,
+    "rmse_log": 0.26733846552524343,
+    "mae_log": 0.1919321149555778,
+    "coverage80": 0.8602,
+    "width80_log": 0.6766623183181455
+  },
+  "reference_mdape_without_group": 0.1399
+}
