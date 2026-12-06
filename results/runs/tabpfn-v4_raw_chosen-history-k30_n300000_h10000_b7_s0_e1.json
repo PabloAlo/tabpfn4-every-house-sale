@@ -1,0 +1,109 @@
+{
+  "name": "tabpfn-v4_raw_chosen-history-k30_n300000_h10000_b7_s0_e1",
+  "model": "TabPFN v4",
+  "version": "v4",
+  "features": "raw",
+  "feature_columns": [
+    "easting",
+    "northing",
+    "date",
+    "ptype",
+    "new_build",
+    "leasehold",
+    "paon_num",
+    "saon_num",
+    "has_saon",
+    "hpi_lag2"
+  ],
+  "context": {
+    "kind": "chosen",
+    "source": "history",
+    "k": 30,
+    "exclude_own": false,
+    "batch": 7,
+    "picks": 300000,
+    "picks_unique": 296791,
+    "share_from_own_postcode": 0.81927,
+    "median_distance_m": 0.0,
+    "share_within_1km": 0.9983,
+    "median_age_years": 9.69472963723477,
+    "fill_rows": 3209,
+    "rows_sha256": "e1bd7bec10bb84c785695acd33375096e91de8fa0e7958988f5860e71eae2dfd"
+  },
+  "n_context": 300000,
+  "n_test": 10000,
+  "n_estimators": 1,
+  "started_at": "2026-12-06T12:47:43+00:00",
+  "finished_at": "2026-12-06T12:47:49+00:00",
+  "seconds_client": {
+    "index": 4.47,
+    "choose": 0.15,
+    "fill": 0.87,
+    "load": 0.71,
+    "fit": 1.5,
+    "predict": 4.42
+  },
+  "seconds_server": {
+    "fit": {
+      "elapsed_s": 0.618,
+      "queue_wait_s": 0.385,
+      "train_set_transform_s": 0.233,
+      "fit_s": 0.0
+    },
+    "predict": {
+      "test_set_transform_queue_wait_s": 0.211,
+      "test_set_transform_s": 0.037,
+      "predict_queue_wait_s": 0.0,
+      "predict_s": 2.827
+    }
+  },
+  "server_meta": {
+    "test_set_num_rows": 10000,
+    "test_set_num_cols": 10,
+    "n_estimators": 1,
+    "billing_model_version": "v4",
+    "execution_mode": "standard",
+    "cache_outcome": "not_requested",
+    "task": "regression",
+    "package_version": "10.3.0",
+    "tabpfn_config": {
+      "n_estimators": 1,
+      "categorical_features_indices": [
+        3
+      ],
+      "random_state": 0,
+      "inference_config": {
+        "TRANSFORM_DATES": false,
+        "TRANSFORM_TEXT": false
+      },
+      "inference_precision": "auto",
+      "ignore_pretraining_limits": false,
+      "fit_mode": "fit_preprocessors",
+      "model_path": "/app/tabpfn_models/tabpfn-v4-20261116.safetensors"
+    }
+  },
+  "credits": {
+    "estimate": 49063,
+    "used_before": 19472506,
+    "used_after": 19521569,
+    "used": 49063
+  },
+  "client": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "logical_cpus": 32,
+    "ram_gb": 30.9,
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "git_commit": "a3e1288",
+  "metrics": {
+    "n": 10000,
+    "mdape": 0.10840024271149701,
+    "ppe10": 0.4662,
+    "ppe20": 0.7412,
+    "rmse_log": 0.22391073001644807,
+    "mae_log": 0.15567712253935576,
+    "coverage80": 0.8131,
+    "width80_log": 0.4484407367259413
+  }
+}
