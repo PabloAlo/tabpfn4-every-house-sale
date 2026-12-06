@@ -18,6 +18,7 @@ import pandas as pd
 from .common import (Timer, categorical_indices, client_hardware, credits_used, git_commit, metrics,
                      now, save_run, tabpfn_client, xy)
 from .pilot import build_arms
+from .config import RUNS
 from .tabpfn_run import QUANTILES
 
 ARMS = ["same_home", "neighbour"]
@@ -42,6 +43,11 @@ def main(argv: list[str] | None = None) -> dict:
     Xt, yt = with_group(test_homes)
     out = {}
     for arm in ARMS:
+        done = RUNS / f"pilot_group_{arm}.json"
+        if done.exists() and not a.dry_run:
+            out[arm] = json.loads(done.read_text())["metrics"]["mdape"]
+            print(f"done     pilot_group_{arm}")
+            continue
         Xc, yc = with_group(arms[arm])
         estimate = tc.estimate_cost(Xc, Xt, model_version="v4", operation="predict").estimated_cost
         print(f"{arm}: {len(Xc):,} x {Xc.shape[1]} context (group column included) -> {estimate:,} credits")

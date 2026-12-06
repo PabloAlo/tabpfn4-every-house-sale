@@ -11,6 +11,7 @@ RESULTS = ROOT / "results"
 RUNS = RESULTS / "runs"          # one JSON per model run: sizes, timings, credits, metrics
 PREDS = RESULTS / "preds"        # one parquet per model run: test predictions (redo figures for free)
 FIGURES = ROOT / "figures"
+FROZEN = Path(os.environ.get("EHS_FROZEN", ROOT / "frozen"))   # the study's test and pool ids (ehs.freeze)
 
 # The question: price every home sold in England & Wales in the first half of 2026,
 # given the sales registered before 2026.

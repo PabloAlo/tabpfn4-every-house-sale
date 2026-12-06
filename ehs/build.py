@@ -10,6 +10,9 @@ Reads RAW_DIR/{pp-complete.csv, codepo_gb.zip, UK-HPI-full-file-*.csv} and write
   test.parquet        TEST_N random sales of [TEST_START, TEST_END), with `prev_rank`, the rank
                       in the pool of the home's previous sale (null if that sale is not in the pool)
   build_summary.json  row counts at every step
+
+If frozen/test_tids.parquet and frozen/pool_order.parquet exist (`python -m ehs.freeze`), the test
+is those sales and the pool those sales in that order, whatever the register's version.
 """
 from __future__ import annotations
 
@@ -22,7 +25,7 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-from .config import OUT_DIR, POOL_SIZE, RAW_DIR, SEED, TEST_END, TEST_N, TEST_START
+from .config import FROZEN, OUT_DIR, POOL_SIZE, RAW_DIR, SEED, TEST_END, TEST_N, TEST_START
 
 PPD_COLUMNS = {
     "tid": "VARCHAR", "price": "BIGINT", "date": "TIMESTAMP", "postcode": "VARCHAR",
@@ -167,22 +170,34 @@ def build() -> dict:
     summary["history_rows"] = con.execute(
         f"SELECT count(*) FROM feat WHERE d < DATE '{TEST_START}'").fetchall()[0][0]
 
-    # The pool stays inside DuckDB (it spills to disk); only the permutation, two integer
-    # columns, comes from numpy, so the step fits in a few GB of RAM.
-    con.execute(f"""
-        CREATE TABLE pool0 AS
-        SELECT row_number() OVER (ORDER BY tid) - 1 AS i, * FROM (
-            SELECT * FROM feat WHERE d < DATE '{TEST_START}'
-            ORDER BY d DESC, tid DESC LIMIT {POOL_SIZE})""")
-    n_pool = _count(con, "pool0")
-    rng = np.random.default_rng(SEED)
-    perm = pd.DataFrame({"i": np.arange(n_pool, dtype=np.int64),
-                         "rank": rng.permutation(n_pool).astype(np.int64)})
-    con.register("perm", perm)
-    con.execute("CREATE TABLE pool AS SELECT p.* EXCLUDE (i), r.rank FROM pool0 p JOIN perm r USING (i)")
-    con.execute("DROP TABLE pool0")
-    con.unregister("perm")
-    del perm
+    frozen_pool = FROZEN / "pool_order.parquet"
+    if frozen_pool.exists():
+        # The study's pool and order, read from the frozen ids (a newer register keeps them).
+        con.execute(f"""
+            CREATE TABLE pool AS SELECT f.*, o.rank FROM feat f
+            JOIN read_parquet('{frozen_pool}') o USING (tid) WHERE f.d < DATE '{TEST_START}'""")
+        n_pool = _count(con, "pool")
+        summary["pool_from_frozen_ids"] = True
+        summary["frozen_pool_sales_missing"] = POOL_SIZE - n_pool
+        if n_pool != POOL_SIZE:
+            print(f"warning: {POOL_SIZE - n_pool:,} frozen pool sales are not in this register file")
+    else:
+        # The pool stays inside DuckDB (it spills to disk); only the permutation, two integer
+        # columns, comes from numpy, so the step fits in a few GB of RAM.
+        con.execute(f"""
+            CREATE TABLE pool0 AS
+            SELECT row_number() OVER (ORDER BY tid) - 1 AS i, * FROM (
+                SELECT * FROM feat WHERE d < DATE '{TEST_START}'
+                ORDER BY d DESC, tid DESC LIMIT {POOL_SIZE})""")
+        n_pool = _count(con, "pool0")
+        rng = np.random.default_rng(SEED)
+        perm = pd.DataFrame({"i": np.arange(n_pool, dtype=np.int64),
+                             "rank": rng.permutation(n_pool).astype(np.int64)})
+        con.register("perm", perm)
+        con.execute("CREATE TABLE pool AS SELECT p.* EXCLUDE (i), r.rank FROM pool0 p JOIN perm r USING (i)")
+        con.execute("DROP TABLE pool0")
+        con.unregister("perm")
+        del perm
     con.execute(f"COPY (SELECT * FROM pool ORDER BY rank) TO '{OUT_DIR / 'pool.parquet'}' "
                 "(FORMAT parquet, COMPRESSION zstd)")
     summary["pool_rows"] = n_pool
@@ -192,7 +207,16 @@ def build() -> dict:
         SELECT * FROM feat WHERE d >= DATE '{TEST_START}' AND d < DATE '{TEST_END}'
         ORDER BY tid""").df()
     summary["test_period_rows"] = len(period)
-    test = period.sample(n=min(TEST_N, len(period)), random_state=SEED).sort_values("tid")
+    frozen_test = FROZEN / "test_tids.parquet"
+    if frozen_test.exists():
+        tids = pd.read_parquet(frozen_test)["tid"]
+        test = period[period["tid"].isin(tids)].sort_values("tid")
+        summary["test_from_frozen_ids"] = True
+        summary["frozen_test_sales_missing"] = int(len(tids) - len(test))
+        if len(test) != len(tids):
+            print(f"warning: {len(tids) - len(test):,} frozen test sales are not in this register file")
+    else:
+        test = period.sample(n=min(TEST_N, len(period)), random_state=SEED).sort_values("tid")
     con.register("test_df", test)
     test = con.execute("""
         SELECT t.*, p.rank AS prev_rank FROM test_df t

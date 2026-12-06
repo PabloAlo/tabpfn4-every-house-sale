@@ -402,7 +402,18 @@ uv sync                                   # Python 3.11+
 export TABPFN_TOKEN=...                   # https://platform.priorlabs.ai/account/api-keys
 ./run_all.sh --dry-run                    # downloads, builds the tables, prints the credit budget
 ./run_all.sh                              # everything: about 5M credits and two hours
+./run_all.sh --quick                      # one point of the curve on 10,000 homes: 12,000 credits
 ```
+
+The register is republished every month with late registrations, so a rebuild from a newer file
+would draw other test homes and another pool order. `frozen/test_tids.parquet` holds the 100,000
+test sales, and `ehs/build.py` uses it when it is there; the pool's order
+(`frozen/pool_order.parquet`, 84 MB) is published next to the repository and works the same way
+once copied into `frozen/`. `ehs/download.py` says whether the file it fetched is the one these
+results used (SHA-256 in `ehs/download.py`). The quick check reran the 100k-row point with the
+register's columns on 10,000 test homes: MdAPE 16.87% against
+16.87% in the published run, and the largest difference between the two
+runs' predictions was 0.0 in log price (`results/quick_check.json`).
 
 The second pre-registration's pilots (about 0.33M credits) and its figures:
 
@@ -423,7 +434,8 @@ without spending a credit. A TabPFN run whose JSON exists is skipped, so no cred
 
 | Path | What |
 |---|---|
-| `ehs/download.py`, `ehs/build.py` | the public files, and the DuckDB build of `history`, `pool` and `test` |
+| `ehs/download.py`, `ehs/build.py`, `ehs/freeze.py` | the public files, the DuckDB build of `history`, `pool` and `test`, and the frozen ids of the test and the pool |
+| `ehs/quick.py`, `frozen/` | the 12,000-credit check; the test sales' ids |
 | `ehs/pilot.py` | the pre-registered pilot |
 | `ehs/tabpfn_run.py`, `ehs/plan.py` | one TabPFN run; the planned runs with their credit budget |
 | `ehs/baselines.py`, `ehs/more_baselines.py` | LightGBM; XGBoost and Random Forest; the valuations with no model (previous price, comparables) |

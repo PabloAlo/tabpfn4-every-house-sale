@@ -25,7 +25,7 @@ import pandas as pd
 
 from .common import (Timer, client_hardware, credits_used, git_commit, load_test, metrics, now,
                      save_run, tabpfn_client, xy)
-from .config import FEATURE_SETS, OUT_DIR, SEED, TARGET
+from .config import FEATURE_SETS, OUT_DIR, RUNS, SEED, TARGET
 from .tabpfn_run import QUANTILES, fit_predict
 
 N_HOMES = 10_000
@@ -85,6 +85,9 @@ def main(argv: list[str] | None = None) -> None:
     tc = tabpfn_client()
     results = {}
     for arm, ctx in arms.items():
+        if (RUNS / f"pilot_{arm}.json").exists() and not a.dry_run:
+            print(f"done     pilot_{arm}")
+            continue
         fs = "repeat" if arm == "repeat" else "raw"
         Xc, yc = xy(ctx, fs)
         Xt, yt = xy(test_homes, fs)
